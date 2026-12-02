@@ -120,6 +120,9 @@
 
     <div class="menu">
         <a onclick="mostrarCategoria('localizado-simples'); window.scrollTo(0,0)">HOME</a>
+        <!-- BOTÃO DO MENU ADICIONADO AQUI -->
+        <a href="menu/Menu.png" target="_blank" style="color: #ffd700;">MANUAL / PREÇOS</a>
+        
         <div class="dropdown">
             <a>LOCALIZADO</a>
             <div class="dropdown-content">
@@ -216,6 +219,8 @@
             <div class="product-card" onclick="trocarProduto(this, 3)"><img src="localizados/01_localizado_simples/0003_mockups_simples/mockup_1.png"><div class="card-title">Localizado 0003</div><div class="card-price">R$ 35,00</div></div>
             <div class="product-card" onclick="trocarProduto(this, 18)"><img src="localizados/01_localizado_simples/0004_mockups_simples/mockup_1.png"><div class="card-title">Localizado 0004</div><div class="card-price">R$ 35,00</div></div>
             <div class="product-card" onclick="trocarProduto(this, 19)"><img src="localizados/01_localizado_simples/0005_mockups_simples/mockup_1.png"><div class="card-title">Localizado 0005</div><div class="card-price">R$ 35,00</div></div>
+            <!-- NOVO PRODUTO 0006 ADICIONADO NA VITRINE -->
+            <div class="product-card" onclick="trocarProduto(this, 20)"><img src="localizados/01_localizado_simples/0006_mockups_simples/mockup_1.png"><div class="card-title">Localizado 0006</div><div class="card-price">R$ 35,00</div></div>
         </div>
     </div>
 
@@ -258,7 +263,8 @@
     <div id="cat-surf-complexo" class="categoria-bloco">
         <div class="vitrine-titulo-categoria">SURFWEAR COMPLEXO</div>
         <div class="products-grid">
-            <div class="product-card" onclick="trocarProduto(this, 14)"><img src="surfwear/0002_mockups_medio/0003_mockups_medio/mockup_1.png"><div class="card-title">Surfwear Médio 0003</div><div class="card-price">R$ 90,00</div></div>
+            <!-- PRODUTO 14 CORRIGIDO PARA A PASTA CORRETA DE COMPLEXO -->
+            <div class="product-card" onclick="trocarProduto(this, 14)"><img src="surfwear/0003_mockups_complexo/mockup_1.png"><div class="card-title">Surfwear Complexo 0003</div><div class="card-price">R$ 90,00</div></div>
         </div>
     </div>
 
@@ -291,7 +297,9 @@
             16: { A: "https://pay.hotmart.com/S108043334S", B: "https://pay.hotmart.com/E108043502F", C: "https://pay.hotmart.com/A108043545O", combo: "https://pay.hotmart.com/J108042701J" },
             17: { A: "https://pay.hotmart.com/I108084890P", B: "https://pay.hotmart.com/E108084998J", C: "https://pay.hotmart.com/W108085041V", combo: "https://pay.hotmart.com/G108084543G" },
             18: { A: "https://pay.hotmart.com/L108108429E", B: "https://pay.hotmart.com/Q108108507E", C: "https://pay.hotmart.com/B108108573E", combo: "https://pay.hotmart.com/P108108311N" },
-            19: { A: "https://pay.hotmart.com/K108129157J", B: "https://pay.hotmart.com/Y108129239N", C: "https://pay.hotmart.com/U108129265E", combo: "https://pay.hotmart.com/E108129058K" }
+            19: { A: "https://pay.hotmart.com/K108129157J", B: "https://pay.hotmart.com/Y108129239N", C: "https://pay.hotmart.com/U108129265E", combo: "https://pay.hotmart.com/E108129058K" },
+            // LINKS DO LOCALIZADO 0006 - VOCÊ PODE COLOCAR OS LINKS REAIS AQUI QUANDO CRIAR NA HOTMART
+            20: { A: "#", B: "#", C: "#", combo: "#" }
         };
 
         function mostrarCategoria(categoria) {
@@ -320,12 +328,13 @@
                 11: { pasta: "localizados/03_localizado_complexo/0004_mockups_complexo", titulo: "Localizado Complexo 0004", preco: "R$ 90,00", dim: "23 cm larg. x 24,88 cm alt." },
                 12: { pasta: "surfwear/0001_mockups_simples/001_mockups_simples", titulo: "Surfwear Simples 0001", preco: "R$ 35,00", dim: "25 cm larg. x 13,17 cm alt." },
                 13: { pasta: "surfwear/0002_mockups_medio/0002_mockups_medio", titulo: "Surfwear Médio 0002", preco: "R$ 70,00", dim: "25 cm larg. x 27,06 cm alt." },
-                14: { pasta: "surfwear/0002_mockups_medio/0003_mockups_medio", titulo: "Surfwear Médio 0003", preco: "R$ 90,00", dim: "23 cm larg. x 20,38 cm alt." },
+                14: { pasta: "surfwear/0003_mockups_complexo", titulo: "Surfwear Complexo 0003", preco: "R$ 90,00", dim: "25 cm larg. x 29,28 cm alt." },
                 15: { pasta: "streetwear/02_streetwear_medio/0001_mockups_medio", titulo: "Streetwear Médio 0001", preco: "R$ 70,00", dim: "23 cm larg. x 23,73 cm alt." },
                 16: { pasta: "localizados/02_localizado_medio/0005_mockups_medio", titulo: "Localizado Médio 0005", preco: "R$ 70,00", dim: "22 cm larg. x 28,88 cm alt." },
                 17: { pasta: "localizados/02_localizado_medio/0006_mockups_medio", titulo: "Localizado Médio 0006", preco: "R$ 70,00", dim: "23 cm larg. x 29,77 cm alt." },
                 18: { pasta: "localizados/01_localizado_simples/0004_mockups_simples", titulo: "Localizado 0004", preco: "R$ 35,00", dim: "23 cm larg. x 21,25 cm alt." },
-                19: { pasta: "localizados/01_localizado_simples/0005_mockups_simples", titulo: "Localizado 0005", preco: "R$ 35,00", dim: "23 cm larg. x 14,27 cm alt." }
+                19: { pasta: "localizados/01_localizado_simples/0005_mockups_simples", titulo: "Localizado 0005", preco: "R$ 35,00", dim: "23 cm larg. x 14,27 cm alt." },
+                20: { pasta: "localizados/01_localizado_simples/0006_mockups_simples", titulo: "Localizado 0006", preco: "R$ 35,00", dim: "23 cm larg. x 20,63 cm alt." } // COLOQUEI A DIMENSÃO PADRÃO, ALTERE SE PRECISAR
             };
 
             var p = produtos[numero];
@@ -342,8 +351,14 @@
             document.getElementById('precoProduto').innerText = p.preco;
             document.getElementById('dimensoes').innerText = p.dim;
 
-            document.getElementById('linkCompra').href = linksHotmart[numero].A;
-            if (linksHotmart[numero].combo && linksHotmart[numero].combo !== "") {
+            // Se o link for "#", ele não tenta abrir uma página quebrada
+            if(linksHotmart[numero].A !== "#") {
+                document.getElementById('linkCompra').href = linksHotmart[numero].A;
+            } else {
+                document.getElementById('linkCompra').href = "#";
+            }
+
+            if (linksHotmart[numero].combo && linksHotmart[numero].combo !== "" && linksHotmart[numero].combo !== "#") {
                 document.getElementById('linkCombo').href = linksHotmart[numero].combo;
             } else {
                 document.getElementById('linkCombo').href = "#";
