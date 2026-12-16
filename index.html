@@ -22,7 +22,7 @@
         .banner-space { width: 100%; display: block; margin-bottom: 10px; }
         .banner-space img { width: 100%; height: auto; display: block; }
 
-        /* HOME BANNER (home/home.png) */
+        /* HOME BANNER (home/Home.png) */
         .home-banner { max-width: 1200px; margin: 15px auto 20px auto; padding: 0 15px; box-sizing: border-box; text-align: center; }
         .home-banner img { width: 100%; max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: block; margin: 0 auto; cursor: pointer; }
 
@@ -95,7 +95,9 @@
             color: white;
             width: 100%;
             max-width: 950px;
+            height: 88vh;
             max-height: 92vh;
+            min-height: 450px;
             border-radius: 10px;
             display: flex;
             flex-direction: column;
@@ -109,6 +111,7 @@
             padding: 12px 18px;
             background-color: #222;
             border-bottom: 1px solid #333;
+            flex-shrink: 0;
         }
         .modal-header h3 { margin: 0; font-size: 16px; color: #ffd700; }
         .modal-close {
@@ -130,6 +133,7 @@
             padding: 10px 15px;
             background-color: #262626;
             border-bottom: 1px solid #333;
+            flex-shrink: 0;
         }
         .tab-btn {
             flex: 1;
@@ -156,6 +160,7 @@
             overflow-y: auto;
             text-align: center;
             background-color: #111;
+            flex-grow: 1;
         }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
@@ -253,9 +258,9 @@
         <img src="x_banner_botoes_videos/banner_superior/1_Banner_ordem_imagens/banner_final_01.gif" alt="Banner">
     </div>
 
-    <!-- IMAGEM DA HOME ADICIONADA AQUI (home/home.png) -->
+    <!-- IMAGEM DA HOME CORRIGIDA PARA Home.png (H MAIÚSCULO) -->
     <div class="home-banner" id="secaoHome">
-        <img src="home/home.png" alt="Sobre a TShirtStudio" onclick="abrirModalImagem('home/home.png')">
+        <img src="home/Home.png" alt="Sobre a TShirtStudio" onclick="abrirModalImagem('home/Home.png')">
     </div>
 
     <div class="collection-title">DESTAQUES DA COLEÇÃO</div>
@@ -375,7 +380,7 @@
         </div>
     </div>
 
-    <!-- MODAL MANUAL / PREÇOS COM 3 ABAS (IMAGENS EM PNG) -->
+    <!-- MODAL MANUAL / PREÇOS COM 3 ABAS -->
     <div class="modal-overlay" id="modalManual" onclick="fecharManual(event)">
         <div class="modal-container" onclick="event.stopPropagation()">
             <div class="modal-header">
@@ -392,7 +397,10 @@
                     <img src="manual_precos/1_Como_navegar_no_PC_e_no_celular.png" alt="Como navegar no PC e no celular">
                 </div>
                 <div class="tab-content" id="manualAba2">
-                    <img src="manual_precos/2_Calculando_o_Lucro_50_60_mais_Taxa_Comissão_Imposto.png" alt="Calculando lucro, taxas, comissões e impostos">
+                    <!-- TENTA PRIMEIRO SEM ACENTO (Comissao); SE NÃO ACHAR, TENTA COM ACENTO CODIFICADO -->
+                    <img src="manual_precos/2_Calculando_o_Lucro_50_60_mais_Taxa_Comissao_Imposto.png" 
+                         onerror="if(!this.dataset.t){this.dataset.t=1;this.src='manual_precos/2_Calculando_o_Lucro_50_60_mais_Taxa_Comiss%C3%A3o_Imposto.png';}else if(this.dataset.t=='1'){this.dataset.t=2;this.src='manual_precos/2_Calculando_o_Lucro_50_60_mais_Taxa_Comissa%CC%83o_Imposto.png';}" 
+                         alt="Calculando lucro, taxas, comissões e impostos">
                 </div>
                 <div class="tab-content" id="manualAba3">
                     <img src="manual_precos/3_Quantas_estampas_cabem.png" alt="Quantas estampas cabem">
@@ -438,7 +446,13 @@
             18: { A: "https://pay.hotmart.com/L108108429E", B: "https://pay.hotmart.com/Q108108507E", C: "https://pay.hotmart.com/B108108573E", combo: "https://pay.hotmart.com/P108108311N" },
             19: { A: "https://pay.hotmart.com/K108129157J", B: "https://pay.hotmart.com/Y108129239N", C: "https://pay.hotmart.com/U108129265E", combo: "https://pay.hotmart.com/E108129058K" },
             20: { A: "#", B: "#", C: "#", combo: "#" },
-            21: { A: "#", B: "#", C: "#", combo: "https://pay.hotmart.com/U108454252K" }
+            /* LINKS SURFWEAR MÉDIO 0003 (A, B, C E COMBO) */
+            21: { 
+                A: "https://pay.hotmart.com/L108708091J", 
+                B: "https://pay.hotmart.com/Y108708174R", 
+                C: "https://pay.hotmart.com/Q108708211O", 
+                combo: "https://pay.hotmart.com/U108454252K" 
+            }
         };
 
         function irParaHome() {
