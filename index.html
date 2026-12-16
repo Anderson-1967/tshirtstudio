@@ -19,8 +19,12 @@
         .dropdown-content a:hover { background-color: #a0674c; }
         .dropdown:hover .dropdown-content { display: block; }
 
-        .banner-space { width: 100%; display: block; margin-bottom: 20px; }
+        .banner-space { width: 100%; display: block; margin-bottom: 10px; }
         .banner-space img { width: 100%; height: auto; display: block; }
+
+        /* HOME BANNER (home/home.png) */
+        .home-banner { max-width: 1200px; margin: 15px auto 20px auto; padding: 0 15px; box-sizing: border-box; text-align: center; }
+        .home-banner img { width: 100%; max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: block; margin: 0 auto; cursor: pointer; }
 
         .collection-title { text-align: center; font-size: 22px; font-weight: bold; margin: 20px 0; color: #333; }
 
@@ -73,6 +77,96 @@
 
         .mobile-extras { display: none; }
 
+        /* MODAL MANUAL / PREÇOS COM ABAS */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-container {
+            background-color: #1a1a1a;
+            color: white;
+            width: 100%;
+            max-width: 950px;
+            max-height: 92vh;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 18px;
+            background-color: #222;
+            border-bottom: 1px solid #333;
+        }
+        .modal-header h3 { margin: 0; font-size: 16px; color: #ffd700; }
+        .modal-close {
+            background: #c0392b;
+            color: white;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .manual-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 10px 15px;
+            background-color: #262626;
+            border-bottom: 1px solid #333;
+        }
+        .tab-btn {
+            flex: 1;
+            min-width: 180px;
+            background-color: #333;
+            color: #ddd;
+            border: 1px solid #444;
+            padding: 10px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .tab-btn:hover { background-color: #444; color: #fff; }
+        .tab-btn.active {
+            background-color: #a0674c;
+            color: #fff;
+            border-color: #ffd700;
+        }
+        .modal-body {
+            padding: 15px;
+            overflow-y: auto;
+            text-align: center;
+            background-color: #111;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+        }
+
         @media (max-width: 600px) {
             .header { flex-direction: column; gap: 10px; padding: 10px; position: static; }
             .logo { width: 100%; }
@@ -87,6 +181,7 @@
             .dropdown-content a:hover { background-color: #e6be00; }
             .banner-space { margin-bottom: 15px; }
             .banner-space img { width: 100%; height: auto; display: block; }
+            .home-banner { padding: 0 10px; margin: 10px auto; }
             .info-lateral.desktop-only, .warning-space.desktop-only, .video-assista.desktop-only, .termo-total.desktop-only, .contato-desktop { display: none !important; }
             .mobile-extras { display: block !important; }
             .product-block { flex-direction: column; padding: 12px; gap: 15px; }
@@ -106,6 +201,8 @@
             .mobile-extras img { width: 100%; height: auto; display: block; margin-bottom: 10px; }
             .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 15px; }
             .vitrine-titulo-categoria { font-size: 16px; }
+            .tab-btn { min-width: 100%; font-size: 12px; padding: 8px; }
+            .modal-body { padding: 8px; }
         }
     </style>
 </head>
@@ -119,8 +216,8 @@
     </div>
 
     <div class="menu">
-        <a onclick="mostrarCategoria('localizado-simples'); window.scrollTo(0,0)">HOME</a>
-        <a href="menu/Menu.png" target="_blank" style="color: #ffd700;">MANUAL / PREÇOS</a>
+        <a onclick="irParaHome()">HOME</a>
+        <a onclick="abrirManual()" style="color: #ffd700;">MANUAL / PREÇOS</a>
         
         <div class="dropdown">
             <a>LOCALIZADO</a>
@@ -154,6 +251,11 @@
 
     <div class="banner-space">
         <img src="x_banner_botoes_videos/banner_superior/1_Banner_ordem_imagens/banner_final_01.gif" alt="Banner">
+    </div>
+
+    <!-- IMAGEM DA HOME ADICIONADA AQUI (home/home.png) -->
+    <div class="home-banner" id="secaoHome">
+        <img src="home/home.png" alt="Sobre a TShirtStudio" onclick="abrirModalImagem('home/home.png')">
     </div>
 
     <div class="collection-title">DESTAQUES DA COLEÇÃO</div>
@@ -255,7 +357,6 @@
         <div class="vitrine-titulo-categoria">SURFWEAR MÉDIO</div>
         <div class="products-grid">
             <div class="product-card" onclick="trocarProduto(this, 13)"><img src="surfwear/0002_mockups_medio/0002_mockups_medio/mockup_1.png"><div class="card-title">Surfwear Médio 0002</div><div class="card-price">R$ 70,00</div></div>
-            <!-- PREÇO DO SURFWEAR MEDIO 0003 CORRIGIDO PARA R$ 70,00 -->
             <div class="product-card" onclick="trocarProduto(this, 21)"><img src="surfwear/0002_mockups_medio/0003_mockups_medio/mockup_1.png"><div class="card-title">Surfwear Médio 0003</div><div class="card-price">R$ 70,00</div></div>
         </div>
     </div>
@@ -271,6 +372,45 @@
         <div class="vitrine-titulo-categoria">STREETWEAR MÉDIO</div>
         <div class="products-grid">
             <div class="product-card" onclick="trocarProduto(this, 15)"><img src="streetwear/02_streetwear_medio/0001_mockups_medio/mockup_1.png"><div class="card-title">Streetwear Médio 0001</div><div class="card-price">R$ 70,00</div></div>
+        </div>
+    </div>
+
+    <!-- MODAL MANUAL / PREÇOS COM 3 ABAS (IMAGENS EM PNG) -->
+    <div class="modal-overlay" id="modalManual" onclick="fecharManual(event)">
+        <div class="modal-container" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>MANUAL / PREÇOS - TSHIRTSTUDIO</h3>
+                <button class="modal-close" onclick="fecharManual()">✕</button>
+            </div>
+            <div class="manual-tabs">
+                <button class="tab-btn active" onclick="abrirAbaManual(1, this)">1. Como navegar no PC e Celular</button>
+                <button class="tab-btn" onclick="abrirAbaManual(2, this)">2. Lucro 50%/60% + Taxas/Impostos</button>
+                <button class="tab-btn" onclick="abrirAbaManual(3, this)">3. Quantas estampas cabem</button>
+            </div>
+            <div class="modal-body">
+                <div class="tab-content active" id="manualAba1">
+                    <img src="manual_precos/1_Como_navegar_no_PC_e_no_celular.png" alt="Como navegar no PC e no celular">
+                </div>
+                <div class="tab-content" id="manualAba2">
+                    <img src="manual_precos/2_Calculando_o_Lucro_50_60_mais_Taxa_Comissão_Imposto.png" alt="Calculando lucro, taxas, comissões e impostos">
+                </div>
+                <div class="tab-content" id="manualAba3">
+                    <img src="manual_precos/3_Quantas_estampas_cabem.png" alt="Quantas estampas cabem">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA ZOOM DA HOME -->
+    <div class="modal-overlay" id="modalImagem" onclick="fecharModalImagem(event)">
+        <div class="modal-container" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>SOBRE A TSHIRTSTUDIO</h3>
+                <button class="modal-close" onclick="fecharModalImagem()">✕</button>
+            </div>
+            <div class="modal-body">
+                <img id="imgModalHome" src="" alt="Home TShirtStudio">
+            </div>
         </div>
     </div>
 
@@ -298,8 +438,43 @@
             18: { A: "https://pay.hotmart.com/L108108429E", B: "https://pay.hotmart.com/Q108108507E", C: "https://pay.hotmart.com/B108108573E", combo: "https://pay.hotmart.com/P108108311N" },
             19: { A: "https://pay.hotmart.com/K108129157J", B: "https://pay.hotmart.com/Y108129239N", C: "https://pay.hotmart.com/U108129265E", combo: "https://pay.hotmart.com/E108129058K" },
             20: { A: "#", B: "#", C: "#", combo: "#" },
-            21: { A: "#", B: "#", C: "#", combo: "#" } // LEMBRE-SE DE COLOCAR OS LINKS DA HOTMART AQUI
+            21: { A: "#", B: "#", C: "#", combo: "https://pay.hotmart.com/U108454252K" }
         };
+
+        function irParaHome() {
+            mostrarCategoria('localizado-simples');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function abrirManual() {
+            document.getElementById('modalManual').classList.add('open');
+            abrirAbaManual(1, document.querySelector('.manual-tabs .tab-btn'));
+        }
+
+        function fecharManual(event) {
+            if (!event || event.target.id === 'modalManual') {
+                document.getElementById('modalManual').classList.remove('open');
+            }
+        }
+
+        function abrirAbaManual(numero, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            var aba = document.getElementById('manualAba' + numero);
+            if (aba) aba.classList.add('active');
+        }
+
+        function abrirModalImagem(src) {
+            document.getElementById('imgModalHome').src = src;
+            document.getElementById('modalImagem').classList.add('open');
+        }
+
+        function fecharModalImagem(event) {
+            if (!event || event.target.id === 'modalImagem') {
+                document.getElementById('modalImagem').classList.remove('open');
+            }
+        }
 
         function mostrarCategoria(categoria) {
             document.querySelectorAll('.categoria-bloco').forEach(bloco => bloco.classList.remove('ativa'));
@@ -334,7 +509,7 @@
                 18: { pasta: "localizados/01_localizado_simples/0004_mockups_simples", titulo: "Localizado 0004", preco: "R$ 35,00", dim: "23 cm larg. x 21,25 cm alt." },
                 19: { pasta: "localizados/01_localizado_simples/0005_mockups_simples", titulo: "Localizado 0005", preco: "R$ 35,00", dim: "23 cm larg. x 14,27 cm alt." },
                 20: { pasta: "localizados/01_localizado_simples/0006_mockups_simples", titulo: "Localizado 0006", preco: "R$ 35,00", dim: "23 cm larg. x 20,63 cm alt." },
-                21: { pasta: "surfwear/0002_mockups_medio/0003_mockups_medio", titulo: "Surfwear Médio 0003", preco: "R$ 70,00", dim: "23 cm larg. x 20,38 cm alt." } // PREÇO CORRIGIDO
+                21: { pasta: "surfwear/0002_mockups_medio/0003_mockups_medio", titulo: "Surfwear Médio 0003", preco: "R$ 70,00", dim: "23 cm larg. x 20,38 cm alt." }
             };
 
             var p = produtos[numero];
