@@ -90,7 +90,7 @@
 
         .mobile-extras { display: none; }
 
-        /* MODAL MANUAL / PREÇOS COM ABAS */
+        /* MODAL MANUAL / PREÇOS COM ABAS E ZOOM */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -107,9 +107,9 @@
             background-color: #1a1a1a;
             color: white;
             width: 100%;
-            max-width: 950px;
-            height: 88vh;
-            max-height: 92vh;
+            max-width: 1050px;
+            height: 90vh;
+            max-height: 94vh;
             min-height: 450px;
             border-radius: 10px;
             display: flex;
@@ -168,12 +168,49 @@
             color: #fff;
             border-color: #ffd700;
         }
+
+        /* BARRA DE ZOOM DO MANUAL */
+        .zoom-toolbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background-color: #1c1c1c;
+            border-bottom: 1px solid #333;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        .zoom-btn {
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .zoom-btn:hover { background-color: #a0674c; border-color: #ffd700; }
+        .zoom-info {
+            font-size: 13px;
+            color: #ffd700;
+            font-weight: bold;
+            min-width: 65px;
+            text-align: center;
+        }
+
         .modal-body {
             padding: 15px;
-            overflow-y: auto;
+            overflow: auto;
             text-align: center;
             background-color: #111;
             flex-grow: 1;
+            position: relative;
         }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
@@ -183,6 +220,11 @@
             border-radius: 6px;
             display: block;
             margin: 0 auto;
+            cursor: zoom-in;
+        }
+        .tab-content img.zoom-ampliado {
+            cursor: zoom-out;
+            max-width: none;
         }
 
         @media (max-width: 600px) {
@@ -220,6 +262,7 @@
             .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 15px; }
             .vitrine-titulo-categoria { font-size: 16px; }
             .tab-btn { min-width: 100%; font-size: 12px; padding: 8px; }
+            .zoom-btn { font-size: 11px; padding: 5px 8px; }
             .modal-body { padding: 8px; }
         }
     </style>
@@ -278,7 +321,7 @@
         </div>
     </div>
 
-    <!-- BLOCO QUE FICA OCULTO NA HOME (MARCADO COM X VERMELHO) -->
+    <!-- BLOCO QUE FICA OCULTO NA HOME -->
     <div id="destaquesWrapper">
         <div class="collection-title">DESTAQUES DA COLEÇÃO</div>
 
@@ -400,7 +443,7 @@
         </div>
     </div>
 
-    <!-- MODAL MANUAL / PREÇOS COM 3 ABAS -->
+    <!-- MODAL MANUAL / PREÇOS COM 3 ABAS E BARRA DE ZOOM -->
     <div class="modal-overlay" id="modalManual" onclick="fecharManual(event)">
         <div class="modal-container" onclick="event.stopPropagation()">
             <div class="modal-header">
@@ -412,15 +455,26 @@
                 <button class="tab-btn" onclick="abrirAbaManual(2, this)">2. Lucro 50%/60% + Taxas/Impostos</button>
                 <button class="tab-btn" onclick="abrirAbaManual(3, this)">3. Quantas estampas cabem</button>
             </div>
-            <div class="modal-body">
+
+            <!-- BARRA DE ZOOM PARA LEITURA NO PC E CELULAR -->
+            <div class="zoom-toolbar">
+                <button class="zoom-btn" onclick="diminuirZoomManual()" title="Diminuir Zoom">🔍 −</button>
+                <span class="zoom-info" id="zoomInfo">Ajustar</span>
+                <button class="zoom-btn" onclick="aumentarZoomManual()" title="Aumentar Zoom">🔍 +</button>
+                <button class="zoom-btn" onclick="resetarZoomManual()">Ajustar à Tela</button>
+                <button class="zoom-btn" onclick="zoomRealManual()">Tamanho Real</button>
+                <a id="linkAbrirManualImg" class="zoom-btn" href="manual_precos/1_Como_navegar_no_PC_e_no_celular.png" target="_blank">↗ Nova Aba</a>
+            </div>
+
+            <div class="modal-body" id="manualModalBody">
                 <div class="tab-content active" id="manualAba1">
-                    <img src="manual_precos/1_Como_navegar_no_PC_e_no_celular.png" alt="Como navegar no PC e no celular">
+                    <img class="img-manual" src="manual_precos/1_Como_navegar_no_PC_e_no_celular.png" alt="Como navegar no PC e no celular" onclick="toggleZoomImagem(this)">
                 </div>
                 <div class="tab-content" id="manualAba2">
-                    <img src="manual_precos/2_Calculando_o_Lucro_50_60_mais_Taxa_Comissao_Imposto.png" alt="Calculando lucro, taxas, comissões e impostos">
+                    <img class="img-manual" src="manual_precos/2_Calculando_o_Lucro_50_60_mais_Taxa_Comissao_Imposto.png" alt="Calculando lucro, taxas, comissões e impostos" onclick="toggleZoomImagem(this)">
                 </div>
                 <div class="tab-content" id="manualAba3">
-                    <img src="manual_precos/3_Quantas_estampas_cabem.png" alt="Quantas estampas cabem">
+                    <img class="img-manual" src="manual_precos/3_Quantas_estampas_cabem.png" alt="Quantas estampas cabem" onclick="toggleZoomImagem(this)">
                 </div>
             </div>
         </div>
@@ -462,7 +516,13 @@
             17: { A: "https://pay.hotmart.com/I108084890P", B: "https://pay.hotmart.com/E108084998J", C: "https://pay.hotmart.com/W108085041V", combo: "https://pay.hotmart.com/G108084543G" },
             18: { A: "https://pay.hotmart.com/L108108429E", B: "https://pay.hotmart.com/Q108108507E", C: "https://pay.hotmart.com/B108108573E", combo: "https://pay.hotmart.com/P108108311N" },
             19: { A: "https://pay.hotmart.com/K108129157J", B: "https://pay.hotmart.com/Y108129239N", C: "https://pay.hotmart.com/U108129265E", combo: "https://pay.hotmart.com/E108129058K" },
-            20: { A: "#", B: "#", C: "#", combo: "#" },
+            /* LINKS DO LOCALIZADO SIMPLES 0006 ATUALIZADOS */
+            20: { 
+                A: "https://pay.hotmart.com/E108771571C", 
+                B: "https://pay.hotmart.com/O108771641Q", 
+                C: "https://pay.hotmart.com/G108771691S", 
+                combo: "https://pay.hotmart.com/X108771477K" 
+            },
             21: { 
                 A: "https://pay.hotmart.com/L108708091J", 
                 B: "https://pay.hotmart.com/Y108708174R", 
@@ -470,6 +530,87 @@
                 combo: "https://pay.hotmart.com/U108454252K" 
             }
         };
+
+        /* CONTROLE DE ZOOM DO MANUAL */
+        var zoomManualNivel = 0; // 0 = ajustar à tela; >0 = multiplicador (ex: 150 = 150%)
+        var zoomManualPassos = [125, 150, 175, 200, 250, 300, 400];
+
+        function aplicarZoomManual() {
+            var body = document.getElementById('manualModalBody');
+            var info = document.getElementById('zoomInfo');
+            var imgs = document.querySelectorAll('.img-manual');
+
+            imgs.forEach(function(img) {
+                if (zoomManualNivel === 0) {
+                    img.style.width = "";
+                    img.style.maxWidth = "100%";
+                    img.classList.remove('zoom-ampliado');
+                } else if (zoomManualNivel === -1) {
+                    img.style.width = "auto";
+                    img.style.maxWidth = "none";
+                    img.classList.add('zoom-ampliado');
+                } else {
+                    img.style.width = zoomManualNivel + "%";
+                    img.style.maxWidth = "none";
+                    img.classList.add('zoom-ampliado');
+                }
+            });
+
+            if (zoomManualNivel === 0) {
+                info.innerText = "Ajustar";
+            } else if (zoomManualNivel === -1) {
+                info.innerText = "100% Real";
+            } else {
+                info.innerText = zoomManualNivel + "%";
+            }
+        }
+
+        function aumentarZoomManual() {
+            if (zoomManualNivel === 0) {
+                zoomManualNivel = 175;
+            } else if (zoomManualNivel === -1) {
+                zoomManualNivel = 125;
+            } else {
+                var proximo = zoomManualPassos.find(function(p) { return p > zoomManualNivel; });
+                zoomManualNivel = proximo ? proximo : zoomManualPassos[zoomManualPassos.length - 1];
+            }
+            aplicarZoomManual();
+        }
+
+        function diminuirZoomManual() {
+            if (zoomManualNivel === 0 || zoomManualNivel === -1) {
+                zoomManualNivel = 0;
+            } else {
+                var anterior = null;
+                for (var i = zoomManualPassos.length - 1; i >= 0; i--) {
+                    if (zoomManualPassos[i] < zoomManualNivel) {
+                        anterior = zoomManualPassos[i];
+                        break;
+                    }
+                }
+                zoomManualNivel = anterior ? anterior : 0;
+            }
+            aplicarZoomManual();
+        }
+
+        function resetarZoomManual() {
+            zoomManualNivel = 0;
+            aplicarZoomManual();
+        }
+
+        function zoomRealManual() {
+            zoomManualNivel = -1;
+            aplicarZoomManual();
+        }
+
+        function toggleZoomImagem(img) {
+            if (zoomManualNivel === 0) {
+                zoomManualNivel = 175;
+            } else {
+                zoomManualNivel = 0;
+            }
+            aplicarZoomManual();
+        }
 
         function irParaHome() {
             document.body.classList.add('modo-home');
@@ -487,6 +628,7 @@
         function fecharManual(event) {
             if (!event || event.target.id === 'modalManual') {
                 document.getElementById('modalManual').classList.remove('open');
+                resetarZoomManual();
             }
         }
 
@@ -496,6 +638,21 @@
             if (btn) btn.classList.add('active');
             var aba = document.getElementById('manualAba' + numero);
             if (aba) aba.classList.add('active');
+
+            /* Atualiza o link "Nova Aba" conforme a aba ativa */
+            var imgAtiva = aba ? aba.querySelector('img') : null;
+            var linkNovaAba = document.getElementById('linkAbrirManualImg');
+            if (imgAtiva && linkNovaAba) {
+                linkNovaAba.href = imgAtiva.getAttribute('src');
+            }
+
+            /* Reseta o zoom ao trocar de aba e volta o scroll para o topo */
+            resetarZoomManual();
+            var body = document.getElementById('manualModalBody');
+            if (body) {
+                body.scrollTop = 0;
+                body.scrollLeft = 0;
+            }
         }
 
         function abrirModalImagem(src) {
