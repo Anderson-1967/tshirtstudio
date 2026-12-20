@@ -12,12 +12,13 @@
         .logo img { max-height: 60px; }
         .cart { font-weight: bold; color: #333; position: absolute; right: 20px; }
         .menu { background-color: #222; text-align: center; padding: 15px; }
-        .menu a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; font-size: 14px; cursor: pointer; }
+        .menu a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; font-size: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         .dropdown { display: inline-block; position: relative; }
         .dropdown-content { display: none; position: absolute; top: 100%; left: 0; background-color: #222; min-width: 200px; z-index: 1000; box-shadow: 0 8px 16px rgba(0,0,0,0.2); }
-        .dropdown-content a { display: block; padding: 12px 16px; text-decoration: none; color: white; font-weight: normal; text-align: left; cursor: pointer; }
+        .dropdown-content a { display: block; padding: 12px 16px; text-decoration: none; color: white; font-weight: normal; text-align: left; cursor: pointer; margin: 0; }
         .dropdown-content a:hover { background-color: #a0674c; }
-        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown:hover .dropdown-content,
+        .dropdown.open .dropdown-content { display: block; }
 
         .banner-space { width: 100%; display: block; margin-bottom: 10px; }
         .banner-space img { width: 100%; height: auto; display: block; }
@@ -114,11 +115,14 @@
             .logo img { max-height: 50px; }
             .cart { position: static; }
             .collection-title { margin: 8px 0; font-size: 18px; padding: 4px 0; }
-            .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 8px; }
-            .menu a { margin: 0; padding: 10px 4px; font-size: 12px; display: block; text-align: center; }
-            .dropdown { position: relative; }
-            .dropdown-content { position: absolute; top: 100%; left: 0; background-color: #ffd700 !important; min-width: 180px; z-index: 2000; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
-            .dropdown-content a { color: #222 !important; background-color: #ffd700; padding: 10px 12px; font-size: 12px; border-bottom: 1px solid #e6be00; text-align: left; }
+            .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px; }
+            .menu > a, .menu .dropdown > a { margin: 0; padding: 10px 4px; font-size: 12px; display: block; text-align: center; background: #2a2a2a; border-radius: 4px; }
+            .dropdown { position: relative; display: block; }
+            .dropdown.open > a { background-color: #a0674c; color: #ffd700; }
+            .dropdown-content { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background-color: #ffd700 !important; min-width: 190px; width: max-content; max-width: 90vw; z-index: 3000; box-shadow: 0 6px 14px rgba(0,0,0,0.45); border-radius: 6px; overflow: hidden; }
+            .dropdown.open .dropdown-content { display: block !important; }
+            .dropdown-content a { color: #222 !important; background-color: #ffd700; padding: 11px 12px; font-size: 12px; border-bottom: 1px solid #e6be00; text-align: center; }
+            .dropdown-content a:last-child { border-bottom: none; }
             .dropdown-content a:hover { background-color: #e6be00; }
             .banner-space { margin-bottom: 15px; }
             .banner-space img { width: 100%; height: auto; display: block; }
@@ -162,26 +166,26 @@
         <a onclick="abrirManual()" style="color: #ffd700;">MANUAL / PREÇOS</a>
         
         <div class="dropdown">
-            <a>LOCALIZADO</a>
+            <a onclick="toggleDropdown(event, this)">LOCALIZADO</a>
             <div class="dropdown-content">
-                <a onclick="mostrarCategoria('localizado-simples'); trocarProduto(null, 1)">LOCALIZADO SIMPLES</a>
-                <a onclick="mostrarCategoria('localizado-medio'); trocarProduto(null, 4)">LOCALIZADO MÉDIO</a>
-                <a onclick="mostrarCategoria('localizado-complexo'); trocarProduto(null, 8)">LOCALIZADO COMPLEXO</a>
+                <a onclick="mostrarCategoria('localizado-simples'); trocarProduto(null, 1); fecharDropdowns()">LOCALIZADO SIMPLES</a>
+                <a onclick="mostrarCategoria('localizado-medio'); trocarProduto(null, 4); fecharDropdowns()">LOCALIZADO MÉDIO</a>
+                <a onclick="mostrarCategoria('localizado-complexo'); trocarProduto(null, 8); fecharDropdowns()">LOCALIZADO COMPLEXO</a>
             </div>
         </div>
         <a>CORRIDO</a>
         <div class="dropdown">
-            <a>SURFWEAR</a>
+            <a onclick="toggleDropdown(event, this)">SURFWEAR</a>
             <div class="dropdown-content">
-                <a onclick="mostrarCategoria('surf-simples'); trocarProduto(null, 12)">SURFWEAR SIMPLES</a>
-                <a onclick="mostrarCategoria('surf-medio'); trocarProduto(null, 13)">SURFWEAR MÉDIO</a>
-                <a onclick="mostrarCategoria('surf-complexo'); trocarProduto(null, 14)">SURFWEAR COMPLEXO</a>
+                <a onclick="mostrarCategoria('surf-simples'); trocarProduto(null, 12); fecharDropdowns()">SURFWEAR SIMPLES</a>
+                <a onclick="mostrarCategoria('surf-medio'); trocarProduto(null, 13); fecharDropdowns()">SURFWEAR MÉDIO</a>
+                <a onclick="mostrarCategoria('surf-complexo'); trocarProduto(null, 14); fecharDropdowns()">SURFWEAR COMPLEXO</a>
             </div>
         </div>
         <div class="dropdown">
-            <a>STREETWEAR</a>
+            <a onclick="toggleDropdown(event, this)">STREETWEAR</a>
             <div class="dropdown-content">
-                <a onclick="mostrarCategoria('street-medio'); trocarProduto(null, 15)">STREETWEAR MÉDIO</a>
+                <a onclick="mostrarCategoria('street-medio'); trocarProduto(null, 15); fecharDropdowns()">STREETWEAR MÉDIO</a>
             </div>
         </div>
         <a>COUNTRY</a>
@@ -404,7 +408,33 @@
             23: { A: "https://pay.hotmart.com/J109084100F", B: "https://pay.hotmart.com/B109084216G", C: "https://pay.hotmart.com/J109084280V", combo: "https://pay.hotmart.com/V109084007B" }
         };
 
-        /* FALLBACK ROBUSTO COM QUERY STRING PARA NUNCA TRAVAR NO ONERROR */
+        /* FECHAR / ABRIR DROPDOWN NO CELULAR E PC */
+        function toggleDropdown(event, el) {
+            event.preventDefault();
+            event.stopPropagation();
+            var dropdown = el.parentElement;
+            var estavaAberto = dropdown.classList.contains('open');
+            document.querySelectorAll('.dropdown').forEach(function(d) {
+                d.classList.remove('open');
+            });
+            if (!estavaAberto) {
+                dropdown.classList.add('open');
+            }
+        }
+
+        function fecharDropdowns() {
+            document.querySelectorAll('.dropdown').forEach(function(d) {
+                d.classList.remove('open');
+            });
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                fecharDropdowns();
+            }
+        });
+
+        /* FALLBACK ROBUSTO DE IMAGEM */
         function aplicarCaminhoComFallback(imgEl, listaCaminhos) {
             if (!imgEl || !listaCaminhos || listaCaminhos.length === 0) return;
             var caminhos = [];
@@ -425,7 +455,6 @@
         }
 
         function gerarVariacoesPrefixo(subpasta) {
-            /* Gera variacoes ex: 0001_mockups_simples, 001_mockups_simples, 01_mockups_simples, 1_mockups_simples */
             var lista = [subpasta];
             var m = subpasta.match(/^(\d+)_(.*)$/);
             if (m) {
@@ -586,6 +615,7 @@
         function toggleZoomImagem(img) { zoomManualNivel = (zoomManualNivel === 0) ? 175 : 0; aplicarZoomManual(); }
 
         function irParaHome() {
+            fecharDropdowns();
             document.body.classList.add('modo-home');
             document.querySelectorAll('.categoria-bloco').forEach(b => b.classList.remove('ativa'));
             var home = document.getElementById('cat-home');
@@ -594,6 +624,7 @@
         }
 
         function abrirManual() {
+            fecharDropdowns();
             document.getElementById('modalManual').classList.add('open');
             abrirAbaManual(1, document.querySelector('.manual-tabs .tab-btn'));
         }
@@ -631,6 +662,7 @@
         }
 
         function mostrarCategoria(categoria) {
+            fecharDropdowns();
             document.body.classList.remove('modo-home');
             document.querySelectorAll('.categoria-bloco').forEach(bloco => bloco.classList.remove('ativa'));
             var el = document.getElementById('cat-' + categoria);
