@@ -297,24 +297,24 @@
         <div id="cat-surf-simples" class="categoria-bloco">
             <div class="vitrine-titulo-categoria">SURFWEAR SIMPLES</div>
             <div class="products-grid">
-                <div class="product-card" onclick="trocarProduto(this, 12)"><img data-v="surf-simples" data-num="0001" src="surfwear/0001_mockups_simples/0001_mockups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0001</div><div class="card-price">R$ 35,00</div></div>
-                <div class="product-card" onclick="trocarProduto(this, 22)"><img data-v="surf-simples" data-num="0002" src="surfwear/0001_mockups_simples/0002_mockups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0002</div><div class="card-price">R$ 35,00</div></div>
-                <div class="product-card" onclick="trocarProduto(this, 23)"><img data-v="surf-simples" data-num="0003" src="surfwear/0001_mockups_simples/0003_mokuups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0003</div><div class="card-price">R$ 35,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 12)"><img data-v="surf-simples" data-num="0001" src="surfwear/01_mockups_simples/0001_mockups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0001</div><div class="card-price">R$ 35,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 22)"><img data-v="surf-simples" data-num="0002" src="surfwear/01_mockups_simples/0002_mockups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0002</div><div class="card-price">R$ 35,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 23)"><img data-v="surf-simples" data-num="0003" src="surfwear/01_mockups_simples/0003_mockups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0003</div><div class="card-price">R$ 35,00</div></div>
             </div>
         </div>
 
         <div id="cat-surf-medio" class="categoria-bloco">
             <div class="vitrine-titulo-categoria">SURFWEAR MÉDIO</div>
             <div class="products-grid">
-                <div class="product-card" onclick="trocarProduto(this, 13)"><img data-v="surf-medio" data-num="0002" src="surfwear/0002_mockups_medio/0002_mockups_medio/mockup_1.png"><div class="card-title">Surfwear Médio 0002</div><div class="card-price">R$ 70,00</div></div>
-                <div class="product-card" onclick="trocarProduto(this, 21)"><img data-v="surf-medio" data-num="0003" src="surfwear/0002_mockups_medio/0003_mockups_medio/mockup_1.png"><div class="card-title">Surfwear Médio 0003</div><div class="card-price">R$ 70,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 13)"><img data-v="surf-medio" data-num="0002" src="surfwear/02_mockups_medio/0002_mockups_medio/mockup_1.png"><div class="card-title">Surfwear Médio 0002</div><div class="card-price">R$ 70,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 21)"><img data-v="surf-medio" data-num="0003" src="surfwear/02_mockups_medio/0003_mockups_medio/mockup_1.png"><div class="card-title">Surfwear Médio 0003</div><div class="card-price">R$ 70,00</div></div>
             </div>
         </div>
 
         <div id="cat-surf-complexo" class="categoria-bloco">
             <div class="vitrine-titulo-categoria">SURFWEAR COMPLEXO</div>
             <div class="products-grid">
-                <div class="product-card" onclick="trocarProduto(this, 14)"><img data-v="surf-complexo" data-num="0003" src="surfwear/0003_mockups_complexo/mockup_1.png"><div class="card-title">Surfwear Complexo 0003</div><div class="card-price">R$ 90,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 14)"><img data-v="surf-complexo" data-num="0003" src="surfwear/03_mockups_complexo/mockup_1.png"><div class="card-title">Surfwear Complexo 0003</div><div class="card-price">R$ 90,00</div></div>
             </div>
         </div>
 
@@ -404,137 +404,138 @@
             23: { A: "https://pay.hotmart.com/J109084100F", B: "https://pay.hotmart.com/B109084216G", C: "https://pay.hotmart.com/J109084280V", combo: "https://pay.hotmart.com/V109084007B" }
         };
 
-        /* FALLBACK ROBUSTO DE IMAGEM (AGORA AVANÇA MESMO SE O 1º SRC JÁ ESTAVA NA TAG) */
+        /* FALLBACK ROBUSTO COM QUERY STRING PARA NUNCA TRAVAR NO ONERROR */
         function aplicarCaminhoComFallback(imgEl, listaCaminhos) {
             if (!imgEl || !listaCaminhos || listaCaminhos.length === 0) return;
             var caminhos = [];
             listaCaminhos.forEach(function(c) { if (c && caminhos.indexOf(c) === -1) caminhos.push(c); });
             var idx = 0;
-            var srcAtual = imgEl.getAttribute('src');
-            if (srcAtual === caminhos[0] && imgEl.complete && imgEl.naturalWidth === 0) {
-                idx = 1;
-                if (idx >= caminhos.length) return;
-            }
-            imgEl.onerror = function() {
-                idx++;
-                if (idx < caminhos.length) {
-                    imgEl.src = caminhos[idx];
-                } else {
+
+            function tentarProximo() {
+                if (idx >= caminhos.length) {
                     imgEl.onerror = null;
+                    return;
                 }
-            };
-            imgEl.src = caminhos[idx];
+                var url = caminhos[idx++];
+                var separador = url.indexOf('?') === -1 ? '?' : '&';
+                imgEl.onerror = tentarProximo;
+                imgEl.src = url + separador + 't=' + idx;
+            }
+            tentarProximo();
+        }
+
+        function gerarVariacoesPrefixo(subpasta) {
+            /* Gera variacoes ex: 0001_mockups_simples, 001_mockups_simples, 01_mockups_simples, 1_mockups_simples */
+            var lista = [subpasta];
+            var m = subpasta.match(/^(\d+)_(.*)$/);
+            if (m) {
+                var num = parseInt(m[1], 10);
+                var resto = m[2];
+                if (num < 10) {
+                    lista.push("000" + num + "_" + resto);
+                    lista.push("00" + num + "_" + resto);
+                    lista.push("0" + num + "_" + resto);
+                    lista.push(num + "_" + resto);
+                } else if (num < 100) {
+                    lista.push("00" + num + "_" + resto);
+                    lista.push("0" + num + "_" + resto);
+                }
+            }
+            return lista;
         }
 
         function getPastasCategoria(tipo, num) {
-            if (tipo === 'surf-simples') {
-                if (num === '0001') return [
-                    "surfwear/0001_mockups_simples/0001_mockups_simples",
-                    "surfwear/0001_mockups_simples/001_mockups_simples",
-                    "surfwear/0001_mockups_simples"
-                ];
-                if (num === '0002') return [
-                    "surfwear/0001_mockups_simples/0002_mockups_simples",
-                    "surfwear/0002_mockups_simples",
-                    "surfwear/0001_mockups_simples/002_mockups_simples"
-                ];
-                if (num === '0003') return [
-                    "surfwear/0001_mockups_simples/0003_mokuups_simples",
-                    "surfwear/0001_mockups_simples/0003_mockups_simples",
-                    "surfwear/0001_mockups_simples/0003_mokups_simples",
-                    "surfwear/0001_mockups_simples/0003_mocups_simples",
-                    "surfwear/0003_mokuups_simples",
-                    "surfwear/0003_mockups_simples",
-                    "surfwear/0003_mokups_simples",
-                    "surfwear/0001_mockups_simples/003_mockups_simples"
-                ];
-            }
-            if (tipo === 'surf-medio') {
-                if (num === '0002') return [
-                    "surfwear/0002_mockups_medio/0002_mockups_medio",
-                    "surfwear/0002_mockups_medio/0001_mockups_medio",
-                    "surfwear/0002_mockups_medio"
-                ];
-                if (num === '0003') return [
-                    "surfwear/0002_mockups_medio/0003_mockups_medio",
-                    "surfwear/0003_mockups_medio",
-                    "surfwear/0002_mockups_medio/0002_mockups_medio/0003_mockups_medio",
-                    "surfwear/0002_mockups_medio"
-                ];
-            }
-            if (tipo === 'surf-complexo') return [
-                "surfwear/0003_mockups_complexo",
-                "surfwear/0002_mockups_medio/0003_mockups_complexo"
-            ];
-            if (tipo === 'loc-simples') return [
-                "localizados/01_localizado_simples/" + num + "_mockups_simples",
-                "localizado/01_localizado_simples/" + num + "_mockups_simples"
-            ];
-            if (tipo === 'loc-medio') return [
-                "localizados/02_localizado_medio/" + num + "_mockups_medio",
-                "localizado/02_localizado_medio/" + num + "_mockups_medio"
-            ];
-            if (tipo === 'loc-complexo') return [
-                "localizados/03_localizado_complexo/" + num + "_mockups_complexo",
-                "localizado/03_localizado_complexo/" + num + "_mockups_complexo"
-            ];
-            return [];
-        }
+            var pastas = [];
 
-        /* MONTAGEM DE CAMINHOS (COM LISTA EXTENSA PARA STREETWEAR) */
-        function montarPaths(tipo, num, arquivo) {
-            if (tipo === 'street-medio') {
-                var bases = [
+            if (tipo === 'surf-simples') {
+                var vars = gerarVariacoesPrefixo(num + "_mockups_simples");
+                if (num === '0003') {
+                    vars.push("0003_mokuups_simples", "0003_mokups_simples", "0003_mocups_simples", "03_mockups_simples", "3_mockups_simples");
+                }
+                vars.forEach(function(v) {
+                    pastas.push("surfwear/01_mockups_simples/" + v);
+                    pastas.push("surfwear/01_mockups_simpless/" + v);
+                    pastas.push("surfwear/01_mockup_simples/" + v);
+                    pastas.push("surfwear/0001_mockups_simples/" + v);
+                    pastas.push("surfwear/0001_mockups_simples/" + v + "/" + v);
+                    pastas.push("surfwear/" + v);
+                });
+                pastas.push("surfwear/01_mockups_simples");
+                pastas.push("surfwear/0001_mockups_simples");
+            }
+            else if (tipo === 'surf-medio') {
+                var varsM = gerarVariacoesPrefixo(num + "_mockups_medio");
+                varsM.forEach(function(v) {
+                    pastas.push("surfwear/02_mockups_medio/" + v);
+                    pastas.push("surfwear/02_mockups_medio/" + v + "/" + v);
+                    pastas.push("surfwear/02_mockups_medio/0002_mockups_medio/" + v);
+                    pastas.push("surfwear/02_mockups_medio/0003_mockups_medio/" + v);
+                    pastas.push("surfwear/0002_mockups_medio/" + v);
+                    pastas.push("surfwear/0002_mockups_medio/0002_mockups_medio/" + v);
+                    pastas.push("surfwear/" + v);
+                });
+                pastas.push("surfwear/02_mockups_medio");
+                pastas.push("surfwear/02_mockups_medio/0002_mockups_medio");
+                pastas.push("surfwear/02_mockups_medio/0003_mockups_medio");
+                pastas.push("surfwear/0002_mockups_medio");
+            }
+            else if (tipo === 'surf-complexo') {
+                pastas.push("surfwear/03_mockups_complexo");
+                pastas.push("surfwear/03_mockups_complexo/0003_mockups_complexo");
+                pastas.push("surfwear/03_mockups_complexo/0001_mockups_complexo");
+                pastas.push("surfwear/03_mockups_complexo/001_mockups_complexo");
+                pastas.push("surfwear/0003_mockups_complexo");
+                pastas.push("surfwear/0002_mockups_medio/0003_mockups_complexo");
+            }
+            else if (tipo === 'street-medio') {
+                var basesSt = [
                     "streetwear/02_streetwear_medio/0001_mockups_medio",
-                    "streetwear/02_streetwear_medio/02_streetwear_medio/0001_mockups_medio",
-                    "streetwear/02_streetwear_medio/02_streetwear_medio",
                     "streetwear/02_streetwear_medio/001_mockups_medio",
-                    "streetwear/02_streetwear_medio/001_mockups_medio/001_mockups_medio",
+                    "streetwear/02_streetwear_medio/01_mockups_medio",
+                    "streetwear/02_streetwear_medio/0001_mockup_medio",
+                    "streetwear/02_streetwear_medio/02_streetwear_medio/0001_mockups_medio",
+                    "streetwear/02_streetwear_medio/02_streetwear_medio/001_mockups_medio",
                     "streetwear/02_streetwear_medio/0001_mockups_medio/0001_mockups_medio",
                     "streetwear/02_streetwear_medio/0001_mockups_medio/001_mockups_medio",
-                    "streetwear/02_streetwear_medio/0001_mockups_medio/02_streetwear_medio",
-                    "streetwear/02_streetwear_medio/0001_mockup_medio",
-                    "streetwear/02_streetwear_medio/0001_mockups_medios",
-                    "streetwear/02_streetwear_medio/0001_mockup_medios",
-                    "streetwear/02_streetwear_medio/0001_mockups_meio",
-                    "streetwear/02_streetwear_medio/0001_mockups_m%C3%A9dio",
                     "streetwear/02_streetwear_medio",
-                    "streetwear/streetwear/02_streetwear_medio/0001_mockups_medio",
-                    "streetwear/streetwear/02_streetwear_medio/001_mockups_medio",
                     "streetwear/0001_mockups_medio",
-                    "streetwear/0001_mockup_medio",
                     "streetwear/001_mockups_medio",
-                    "streetwear/02_streetwear_medios/0001_mockups_medio",
-                    "streetwear/02_streetwear_medios/001_mockups_medio",
-                    "streetwear/02_streetwear_medios",
-                    "streetwear/02_streetwear_m%C3%A9dio/0001_mockups_medio"
+                    "streetwear/01_mockups_medio"
                 ];
-                var arquivos = [arquivo];
-                if (arquivo.indexOf("mockup_") === 0) {
-                    var n = arquivo.replace("mockup_", "").replace(".png", "");
-                    arquivos.push("mockup_0" + n + ".png");
-                    arquivos.push("mockup" + n + ".png");
-                    arquivos.push("Mockup_" + n + ".png");
-                    arquivos.push("mockup_" + n + ".PNG");
-                    arquivos.push("0001_mockup_" + n + ".png");
-                    arquivos.push("mockup_" + n + ".jpg");
-                } else if (arquivo.indexOf("estampa_") === 0) {
-                    var n2 = arquivo.replace("estampa_", "").replace(".png", "");
-                    arquivos.push("estampa_0" + n2 + ".png");
-                    arquivos.push("estampa" + n2 + ".png");
-                    arquivos.push("Estampa_" + n2 + ".png");
-                    arquivos.push("estampa_" + n2 + ".PNG");
-                    arquivos.push("estampa_" + n2 + ".jpg");
-                }
-                var lista = [];
-                bases.forEach(function(base) {
-                    arquivos.forEach(function(arq) {
-                        lista.push(base + "/" + arq);
-                    });
-                });
-                return lista;
+                basesSt.forEach(function(b) { pastas.push(b); });
             }
-            return getPastasCategoria(tipo, num).map(function(base) { return base + "/" + arquivo; });
+            else if (tipo === 'loc-simples') {
+                var varsL = gerarVariacoesPrefixo(num + "_mockups_simples");
+                varsL.forEach(function(v) {
+                    pastas.push("localizados/01_localizado_simples/" + v);
+                    pastas.push("localizado/01_localizado_simples/" + v);
+                });
+            }
+            else if (tipo === 'loc-medio') {
+                var varsLM = gerarVariacoesPrefixo(num + "_mockups_medio");
+                varsLM.forEach(function(v) {
+                    pastas.push("localizados/02_localizado_medio/" + v);
+                    pastas.push("localizado/02_localizado_medio/" + v);
+                });
+            }
+            else if (tipo === 'loc-complexo') {
+                var varsLC = gerarVariacoesPrefixo(num + "_mockups_complexo");
+                varsLC.forEach(function(v) {
+                    pastas.push("localizados/03_localizado_complexo/" + v);
+                    pastas.push("localizado/03_localizado_complexo/" + v);
+                });
+            }
+
+            return pastas;
+        }
+
+        function montarPaths(tipo, num, arquivo) {
+            var pastas = getPastasCategoria(tipo, num);
+            var lista = [];
+            pastas.forEach(function(base) {
+                lista.push(base + "/" + arquivo);
+            });
+            return lista;
         }
 
         /* CONTROLE DE ZOOM DO MANUAL */
