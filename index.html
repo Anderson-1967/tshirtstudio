@@ -86,7 +86,6 @@
         .categoria-bloco.ativa { display: block; }
         .mobile-extras { display: none; }
 
-        /* MODAL MANUAL / PREÇOS */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); z-index: 9999; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
         .modal-overlay.open { display: flex; }
         .modal-container { background-color: #1a1a1a; color: white; width: 100%; max-width: 1050px; height: 90vh; max-height: 94vh; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
@@ -405,12 +404,17 @@
             23: { A: "https://pay.hotmart.com/J109084100F", B: "https://pay.hotmart.com/B109084216G", C: "https://pay.hotmart.com/J109084280V", combo: "https://pay.hotmart.com/V109084007B" }
         };
 
-        /* FALLBACK ROBUSTO DE IMAGEM */
+        /* FALLBACK ROBUSTO DE IMAGEM (AGORA AVANÇA MESMO SE O 1º SRC JÁ ESTAVA NA TAG) */
         function aplicarCaminhoComFallback(imgEl, listaCaminhos) {
             if (!imgEl || !listaCaminhos || listaCaminhos.length === 0) return;
             var caminhos = [];
             listaCaminhos.forEach(function(c) { if (c && caminhos.indexOf(c) === -1) caminhos.push(c); });
             var idx = 0;
+            var srcAtual = imgEl.getAttribute('src');
+            if (srcAtual === caminhos[0] && imgEl.complete && imgEl.naturalWidth === 0) {
+                idx = 1;
+                if (idx >= caminhos.length) return;
+            }
             imgEl.onerror = function() {
                 idx++;
                 if (idx < caminhos.length) {
@@ -419,10 +423,9 @@
                     imgEl.onerror = null;
                 }
             };
-            imgEl.src = caminhos[0];
+            imgEl.src = caminhos[idx];
         }
 
-        /* LISTA COMPLETA DE PASTAS POSSÍVEIS POR CATEGORIA */
         function getPastasCategoria(tipo, num) {
             if (tipo === 'surf-simples') {
                 if (num === '0001') return [
@@ -463,15 +466,6 @@
                 "surfwear/0003_mockups_complexo",
                 "surfwear/0002_mockups_medio/0003_mockups_complexo"
             ];
-            if (tipo === 'street-medio') return [
-                "streetwear/02_streetwear_medio/0001_mockups_medio",
-                "streetwear/02_streetwear_medio/001_mockups_medio",
-                "streetwear/02_streetwear_medio/0001_mockups_medio/0001_mockups_medio",
-                "streetwear/02_streetwear_medio/0001_mockups_medio/001_mockups_medio",
-                "streetwear/02_streetwear_medio/0001_mockup_medio",
-                "streetwear/02_streetwear_medio",
-                "streetwear/0001_mockups_medio"
-            ];
             if (tipo === 'loc-simples') return [
                 "localizados/01_localizado_simples/" + num + "_mockups_simples",
                 "localizado/01_localizado_simples/" + num + "_mockups_simples"
@@ -487,7 +481,59 @@
             return [];
         }
 
+        /* MONTAGEM DE CAMINHOS (COM LISTA EXTENSA PARA STREETWEAR) */
         function montarPaths(tipo, num, arquivo) {
+            if (tipo === 'street-medio') {
+                var bases = [
+                    "streetwear/02_streetwear_medio/0001_mockups_medio",
+                    "streetwear/02_streetwear_medio/02_streetwear_medio/0001_mockups_medio",
+                    "streetwear/02_streetwear_medio/02_streetwear_medio",
+                    "streetwear/02_streetwear_medio/001_mockups_medio",
+                    "streetwear/02_streetwear_medio/001_mockups_medio/001_mockups_medio",
+                    "streetwear/02_streetwear_medio/0001_mockups_medio/0001_mockups_medio",
+                    "streetwear/02_streetwear_medio/0001_mockups_medio/001_mockups_medio",
+                    "streetwear/02_streetwear_medio/0001_mockups_medio/02_streetwear_medio",
+                    "streetwear/02_streetwear_medio/0001_mockup_medio",
+                    "streetwear/02_streetwear_medio/0001_mockups_medios",
+                    "streetwear/02_streetwear_medio/0001_mockup_medios",
+                    "streetwear/02_streetwear_medio/0001_mockups_meio",
+                    "streetwear/02_streetwear_medio/0001_mockups_m%C3%A9dio",
+                    "streetwear/02_streetwear_medio",
+                    "streetwear/streetwear/02_streetwear_medio/0001_mockups_medio",
+                    "streetwear/streetwear/02_streetwear_medio/001_mockups_medio",
+                    "streetwear/0001_mockups_medio",
+                    "streetwear/0001_mockup_medio",
+                    "streetwear/001_mockups_medio",
+                    "streetwear/02_streetwear_medios/0001_mockups_medio",
+                    "streetwear/02_streetwear_medios/001_mockups_medio",
+                    "streetwear/02_streetwear_medios",
+                    "streetwear/02_streetwear_m%C3%A9dio/0001_mockups_medio"
+                ];
+                var arquivos = [arquivo];
+                if (arquivo.indexOf("mockup_") === 0) {
+                    var n = arquivo.replace("mockup_", "").replace(".png", "");
+                    arquivos.push("mockup_0" + n + ".png");
+                    arquivos.push("mockup" + n + ".png");
+                    arquivos.push("Mockup_" + n + ".png");
+                    arquivos.push("mockup_" + n + ".PNG");
+                    arquivos.push("0001_mockup_" + n + ".png");
+                    arquivos.push("mockup_" + n + ".jpg");
+                } else if (arquivo.indexOf("estampa_") === 0) {
+                    var n2 = arquivo.replace("estampa_", "").replace(".png", "");
+                    arquivos.push("estampa_0" + n2 + ".png");
+                    arquivos.push("estampa" + n2 + ".png");
+                    arquivos.push("Estampa_" + n2 + ".png");
+                    arquivos.push("estampa_" + n2 + ".PNG");
+                    arquivos.push("estampa_" + n2 + ".jpg");
+                }
+                var lista = [];
+                bases.forEach(function(base) {
+                    arquivos.forEach(function(arq) {
+                        lista.push(base + "/" + arq);
+                    });
+                });
+                return lista;
+            }
             return getPastasCategoria(tipo, num).map(function(base) { return base + "/" + arquivo; });
         }
 
@@ -684,7 +730,6 @@
             }
         }
 
-        /* CORRIGE TODAS AS MINIATURAS DA VITRINE AO CARREGAR */
         window.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('.product-card img[data-v]').forEach(function(img) {
                 var tipo = img.getAttribute('data-v');
