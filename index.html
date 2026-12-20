@@ -22,13 +22,10 @@
         .banner-space { width: 100%; display: block; margin-bottom: 10px; }
         .banner-space img { width: 100%; height: auto; display: block; }
 
-        /* HOME BANNER (home/Home.png) */
         .home-banner { max-width: 1200px; margin: 15px auto 25px auto; padding: 0 15px; box-sizing: border-box; text-align: center; }
         .home-banner img { width: 100%; max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: block; margin: 0 auto; cursor: pointer; }
 
-        /* REGRA PRINCIPAL DA HOME */
         body.modo-home #destaquesWrapper,
-        body.modo-home #conteudoProdutos,
         body.modo-home #termoWrapper,
         body.modo-home #vitrineWrapper,
         body.modo-home .collection-title,
@@ -80,152 +77,37 @@
         .vitrine-titulo-categoria { text-align: center; font-size: 18px; font-weight: bold; margin: 20px 0 10px 0; color: #a0674c; text-transform: uppercase; }
         .products-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 20px; max-width: 1200px; margin: 0 auto; background-color: white; }
         .product-card { border: 1px solid #ddd; border-radius: 5px; padding: 10px; text-align: center; cursor: pointer; }
-        .product-card img { width: 100%; border-radius: 5px; }
+        .product-card img { width: 100%; border-radius: 5px; min-height: 80px; object-fit: contain; }
         .product-card.selected { border: 3px solid orange; }
         .product-card .card-title { font-weight: bold; margin-top: 10px; font-size: 14px; }
         .product-card .card-price { font-weight: bold; color: #a0674c; margin-top: 5px; font-size: 16px; }
 
         .categoria-bloco { display: none; }
         .categoria-bloco.ativa { display: block; }
-
         .mobile-extras { display: none; }
 
-        /* MODAL MANUAL / PREÇOS COM ABAS E ZOOM */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0, 0, 0, 0.85);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-            box-sizing: border-box;
-        }
+        /* MODAL MANUAL / PREÇOS */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); z-index: 9999; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
         .modal-overlay.open { display: flex; }
-        .modal-container {
-            background-color: #1a1a1a;
-            color: white;
-            width: 100%;
-            max-width: 1050px;
-            height: 90vh;
-            max-height: 94vh;
-            min-height: 450px;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-        }
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 18px;
-            background-color: #222;
-            border-bottom: 1px solid #333;
-            flex-shrink: 0;
-        }
+        .modal-container { background-color: #1a1a1a; color: white; width: 100%; max-width: 1050px; height: 90vh; max-height: 94vh; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background-color: #222; border-bottom: 1px solid #333; flex-shrink: 0; }
         .modal-header h3 { margin: 0; font-size: 16px; color: #ffd700; }
-        .modal-close {
-            background: #c0392b;
-            color: white;
-            border: none;
-            font-size: 18px;
-            font-weight: bold;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            cursor: pointer;
-            line-height: 1;
-        }
-        .manual-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            padding: 10px 15px;
-            background-color: #262626;
-            border-bottom: 1px solid #333;
-            flex-shrink: 0;
-        }
-        .tab-btn {
-            flex: 1;
-            min-width: 180px;
-            background-color: #333;
-            color: #ddd;
-            border: 1px solid #444;
-            padding: 10px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 13px;
-            text-align: center;
-            transition: 0.2s;
-        }
+        .modal-close { background: #c0392b; color: white; border: none; font-size: 18px; font-weight: bold; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; line-height: 1; }
+        .manual-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 15px; background-color: #262626; border-bottom: 1px solid #333; flex-shrink: 0; }
+        .tab-btn { flex: 1; min-width: 180px; background-color: #333; color: #ddd; border: 1px solid #444; padding: 10px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; text-align: center; transition: 0.2s; }
         .tab-btn:hover { background-color: #444; color: #fff; }
-        .tab-btn.active {
-            background-color: #a0674c;
-            color: #fff;
-            border-color: #ffd700;
-        }
+        .tab-btn.active { background-color: #a0674c; color: #fff; border-color: #ffd700; }
 
-        /* BARRA DE ZOOM DO MANUAL */
-        .zoom-toolbar {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 12px;
-            background-color: #1c1c1c;
-            border-bottom: 1px solid #333;
-            flex-wrap: wrap;
-            flex-shrink: 0;
-        }
-        .zoom-btn {
-            background-color: #333;
-            color: #fff;
-            border: 1px solid #555;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 13px;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
+        .zoom-toolbar { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 8px 12px; background-color: #1c1c1c; border-bottom: 1px solid #333; flex-wrap: wrap; flex-shrink: 0; }
+        .zoom-btn { background-color: #333; color: #fff; border: 1px solid #555; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
         .zoom-btn:hover { background-color: #a0674c; border-color: #ffd700; }
-        .zoom-info {
-            font-size: 13px;
-            color: #ffd700;
-            font-weight: bold;
-            min-width: 65px;
-            text-align: center;
-        }
+        .zoom-info { font-size: 13px; color: #ffd700; font-weight: bold; min-width: 65px; text-align: center; }
 
-        .modal-body {
-            padding: 15px;
-            overflow: auto;
-            text-align: center;
-            background-color: #111;
-            flex-grow: 1;
-            position: relative;
-        }
+        .modal-body { padding: 15px; overflow: auto; text-align: center; background-color: #111; flex-grow: 1; position: relative; }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
-        .tab-content img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 6px;
-            display: block;
-            margin: 0 auto;
-            cursor: zoom-in;
-        }
-        .tab-content img.zoom-ampliado {
-            cursor: zoom-out;
-            max-width: none;
-        }
+        .tab-content img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; cursor: zoom-in; }
+        .tab-content img.zoom-ampliado { cursor: zoom-out; max-width: none; }
 
         @media (max-width: 600px) {
             .header { flex-direction: column; gap: 10px; padding: 10px; position: static; }
@@ -328,16 +210,16 @@
         <div class="product-block">
             <div class="col-mockups">
                 <div class="mockup-title">MOCKUPS</div>
-                <div class="mockup-box active" id="mockup1"><img src="localizados/01_localizado_simples/0001_mockups_simples/mockup_1.png" onclick="trocarMockup(this, 'A')"></div>
-                <div class="mockup-box" id="mockup2"><img src="localizados/01_localizado_simples/0001_mockups_simples/mockup_2.png" onclick="trocarMockup(this, 'B')"></div>
-                <div class="mockup-box" id="mockup3"><img src="localizados/01_localizado_simples/0001_mockups_simples/mockup_3.png" onclick="trocarMockup(this, 'C')"></div>
+                <div class="mockup-box active" id="mockup1"><img id="imgM1" src="localizados/01_localizado_simples/0001_mockups_simples/mockup_1.png" onclick="trocarMockup(this, 'A')"></div>
+                <div class="mockup-box" id="mockup2"><img id="imgM2" src="localizados/01_localizado_simples/0001_mockups_simples/mockup_2.png" onclick="trocarMockup(this, 'B')"></div>
+                <div class="mockup-box" id="mockup3"><img id="imgM3" src="localizados/01_localizado_simples/0001_mockups_simples/mockup_3.png" onclick="trocarMockup(this, 'C')"></div>
                 <div class="info-lateral desktop-only"><img src="x_banner_botoes_videos/info_lateral.png" alt="O que é DTF"></div>
             </div>
             <div class="col-arts">
                 <div class="estampa-title">ESTAMPAS</div>
-                <div class="art-item" id="estampa1"><img src="localizados/01_localizado_simples/0001_mockups_simples/estampa_1.png" onclick="trocarEstampa(this, 'A')"><div class="art-name" id="nomeEstampa1">Localizado 0001 - A</div><div class="art-price" id="precoEstampa1">R$ 35,00</div></div>
-                <div class="art-item" id="estampa2"><img src="localizados/01_localizado_simples/0001_mockups_simples/estampa_2.png" onclick="trocarEstampa(this, 'B')"><div class="art-name" id="nomeEstampa2">Localizado 0001 - B</div><div class="art-price" id="precoEstampa2">R$ 35,00</div></div>
-                <div class="art-item" id="estampa3"><img src="localizados/01_localizado_simples/0001_mockups_simples/estampa_3.png" onclick="trocarEstampa(this, 'C')"><div class="art-name" id="nomeEstampa3">Localizado 0001 - C</div><div class="art-price" id="precoEstampa3">R$ 35,00</div></div>
+                <div class="art-item" id="estampa1"><img id="imgE1" src="localizados/01_localizado_simples/0001_mockups_simples/estampa_1.png" onclick="trocarEstampa(this, 'A')"><div class="art-name" id="nomeEstampa1">Localizado 0001 - A</div><div class="art-price" id="precoEstampa1">R$ 35,00</div></div>
+                <div class="art-item" id="estampa2"><img id="imgE2" src="localizados/01_localizado_simples/0001_mockups_simples/estampa_2.png" onclick="trocarEstampa(this, 'B')"><div class="art-name" id="nomeEstampa2">Localizado 0001 - B</div><div class="art-price" id="precoEstampa2">R$ 35,00</div></div>
+                <div class="art-item" id="estampa3"><img id="imgE3" src="localizados/01_localizado_simples/0001_mockups_simples/estampa_3.png" onclick="trocarEstampa(this, 'C')"><div class="art-name" id="nomeEstampa3">Localizado 0001 - C</div><div class="art-price" id="precoEstampa3">R$ 35,00</div></div>
                 <div class="warning-space desktop-only"><img src="x_banner_botoes_videos/atencao.png" alt="Atenção"></div>
                 <div class="contato-desktop">
                     <a href="mailto:atendimento.desenho@proton.me"><img src="x_banner_botoes_videos/contato_suporte.png" class="btn-contato-img" alt="Contato - Suporte"></a>
@@ -413,7 +295,6 @@
             </div>
         </div>
 
-        <!-- SURFWEAR SIMPLES: VITRINE COM FALLBACK AUTOMÁTICO -->
         <div id="cat-surf-simples" class="categoria-bloco">
             <div class="vitrine-titulo-categoria">SURFWEAR SIMPLES</div>
             <div class="products-grid">
@@ -518,63 +399,27 @@
             17: { A: "https://pay.hotmart.com/I108084890P", B: "https://pay.hotmart.com/E108084998J", C: "https://pay.hotmart.com/W108085041V", combo: "https://pay.hotmart.com/G108084543G" },
             18: { A: "https://pay.hotmart.com/L108108429E", B: "https://pay.hotmart.com/Q108108507E", C: "https://pay.hotmart.com/B108108573E", combo: "https://pay.hotmart.com/P108108311N" },
             19: { A: "https://pay.hotmart.com/K108129157J", B: "https://pay.hotmart.com/Y108129239N", C: "https://pay.hotmart.com/U108129265E", combo: "https://pay.hotmart.com/E108129058K" },
-            20: { 
-                A: "https://pay.hotmart.com/E108771571C", 
-                B: "https://pay.hotmart.com/O108771641Q", 
-                C: "https://pay.hotmart.com/G108771691S", 
-                combo: "https://pay.hotmart.com/X108771477K" 
-            },
-            21: { 
-                A: "https://pay.hotmart.com/L108708091J", 
-                B: "https://pay.hotmart.com/Y108708174R", 
-                C: "https://pay.hotmart.com/Q108708211O", 
-                combo: "https://pay.hotmart.com/U108454252K" 
-            },
-            22: { 
-                A: "https://pay.hotmart.com/A109058551J", 
-                B: "https://pay.hotmart.com/Y109058792Q", 
-                C: "https://pay.hotmart.com/G109059171I", 
-                combo: "https://pay.hotmart.com/X109058218B" 
-            },
-            23: { 
-                A: "https://pay.hotmart.com/J109084100F", 
-                B: "https://pay.hotmart.com/B109084216G", 
-                C: "https://pay.hotmart.com/J109084280V", 
-                combo: "https://pay.hotmart.com/V109084007B" 
-            }
+            20: { A: "https://pay.hotmart.com/E108771571C", B: "https://pay.hotmart.com/O108771641Q", C: "https://pay.hotmart.com/G108771691S", combo: "https://pay.hotmart.com/X108771477K" },
+            21: { A: "https://pay.hotmart.com/L108708091J", B: "https://pay.hotmart.com/Y108708174R", C: "https://pay.hotmart.com/Q108708211O", combo: "https://pay.hotmart.com/U108454252K" },
+            22: { A: "https://pay.hotmart.com/A109058551J", B: "https://pay.hotmart.com/Y109058792Q", C: "https://pay.hotmart.com/G109059171I", combo: "https://pay.hotmart.com/X109058218B" },
+            23: { A: "https://pay.hotmart.com/J109084100F", B: "https://pay.hotmart.com/B109084216G", C: "https://pay.hotmart.com/J109084280V", combo: "https://pay.hotmart.com/V109084007B" }
         };
 
         /* FALLBACK ROBUSTO DE IMAGEM */
         function aplicarCaminhoComFallback(imgEl, listaCaminhos) {
             if (!imgEl || !listaCaminhos || listaCaminhos.length === 0) return;
-
             var caminhos = [];
-            listaCaminhos.forEach(function(c) {
-                if (c && caminhos.indexOf(c) === -1) caminhos.push(c);
-            });
-
+            listaCaminhos.forEach(function(c) { if (c && caminhos.indexOf(c) === -1) caminhos.push(c); });
             var idx = 0;
-            function tentarProximo() {
-                if (idx >= caminhos.length) {
+            imgEl.onerror = function() {
+                idx++;
+                if (idx < caminhos.length) {
+                    imgEl.src = caminhos[idx];
+                } else {
                     imgEl.onerror = null;
-                    return;
                 }
-                var proximo = caminhos[idx++];
-                imgEl.onerror = tentarProximo;
-                imgEl.src = proximo;
-            }
-
-            var srcAtual = imgEl.getAttribute('src');
-            if (srcAtual === caminhos[0] && imgEl.complete && imgEl.naturalWidth === 0) {
-                idx = 1;
-                if (idx >= caminhos.length) {
-                    imgEl.onerror = null;
-                    return;
-                }
-                tentarProximo();
-            } else {
-                tentarProximo();
-            }
+            };
+            imgEl.src = caminhos[0];
         }
 
         /* LISTA COMPLETA DE PASTAS POSSÍVEIS POR CATEGORIA */
@@ -583,110 +428,67 @@
                 if (num === '0001') return [
                     "surfwear/0001_mockups_simples/0001_mockups_simples",
                     "surfwear/0001_mockups_simples/001_mockups_simples",
-                    "surfwear/0001_mockups_simples",
-                    "surfwear/0001_mockups_simples/001_mockups_simples/0001_mockups_simples",
-                    "surfwear/0001_mockups_simples/0001_mockups_simples/0001_mockups_simples"
+                    "surfwear/0001_mockups_simples"
                 ];
                 if (num === '0002') return [
                     "surfwear/0001_mockups_simples/0002_mockups_simples",
-                    "surfwear/0001_mockups_simples/002_mockups_simples",
                     "surfwear/0002_mockups_simples",
-                    "surfwear/0001_mockups_simples/0002_mockups_simples/0002_mockups_simples",
-                    "surfwear/0002_mockups_simples/0002_mockups_simples",
-                    "surfwear/0002_mockups_simples/001_mockups_simples",
-                    "surfwear/0002_mockups_simples/002_mockups_simples"
+                    "surfwear/0001_mockups_simples/002_mockups_simples"
                 ];
                 if (num === '0003') return [
                     "surfwear/0001_mockups_simples/0003_mokuups_simples",
-                    "surfwear/0001_mockups_simples/0003_mokups_simples",
                     "surfwear/0001_mockups_simples/0003_mockups_simples",
+                    "surfwear/0001_mockups_simples/0003_mokups_simples",
                     "surfwear/0001_mockups_simples/0003_mocups_simples",
-                    "surfwear/0001_mockups_simples/003_mockups_simples",
-                    "surfwear/0001_mockups_simples/003_mokuups_simples",
-                    "surfwear/0001_mockups_simples/003_mokups_simples",
                     "surfwear/0003_mokuups_simples",
-                    "surfwear/0003_mokups_simples",
                     "surfwear/0003_mockups_simples",
-                    "surfwear/0003_mocups_simples",
-                    "surfwear/0001_mockups_simples/0003_mokuups_simples/0003_mokuups_simples",
-                    "surfwear/0001_mockups_simples/0003_mockups_simples/0003_mockups_simples",
-                    "surfwear/0001_mockups_simples"
+                    "surfwear/0003_mokups_simples",
+                    "surfwear/0001_mockups_simples/003_mockups_simples"
                 ];
             }
-
             if (tipo === 'surf-medio') {
                 if (num === '0002') return [
                     "surfwear/0002_mockups_medio/0002_mockups_medio",
                     "surfwear/0002_mockups_medio/0001_mockups_medio",
-                    "surfwear/0002_mockups_medio/001_mockups_medio",
-                    "surfwear/0002_mockups_medio",
-                    "surfwear/0002_mockups_medio/0002_mockups_medio/0002_mockups_medio",
-                    "surfwear/0002_mockups_medio/0002_mockups_medio/001_mockups_medio"
+                    "surfwear/0002_mockups_medio"
                 ];
                 if (num === '0003') return [
                     "surfwear/0002_mockups_medio/0003_mockups_medio",
-                    "surfwear/0002_mockups_medio/0003_mokuups_medio",
-                    "surfwear/0002_mockups_medio/0003_mokups_medio",
-                    "surfwear/0002_mockups_medio/0002_mockups_medio/0003_mockups_medio",
-                    "surfwear/0002_mockups_medio/0002_mockups_medio/0003_mokuups_medio",
-                    "surfwear/0002_mockups_medio/003_mockups_medio",
                     "surfwear/0003_mockups_medio",
-                    "surfwear/0003_mokuups_medio",
-                    "surfwear/0003_mokups_medio",
-                    "surfwear/0002_mockups_medio",
-                    "surfwear/0002_mockups_medio/001_mockups_medio",
-                    "surfwear/0002_mockups_medio/0001_mockups_medio"
+                    "surfwear/0002_mockups_medio/0002_mockups_medio/0003_mockups_medio",
+                    "surfwear/0002_mockups_medio"
                 ];
             }
-
-            if (tipo === 'surf-complexo') {
-                return [
-                    "surfwear/0003_mockups_complexo",
-                    "surfwear/0002_mockups_medio/0003_mockups_complexo",
-                    "surfwear/0002_mockups_medio/0002_mockups_medio/0003_mockups_complexo",
-                    "surfwear/0003_mockups_complexo/0003_mockups_complexo",
-                    "surfwear/0003_mockups_complexo/001_mockups_complexo",
-                    "surfwear/0003_mocups_complexo",
-                    "surfwear/0001_mockups_simples/0003_mockups_complexo"
-                ];
-            }
-
-            if (tipo === 'street-medio') {
-                return [
-                    "streetwear/02_streetwear_medio/0001_mockups_medio",
-                    "streetwear/02_streetwear_medio/0001_mockups_medio/001_mockups_medio",
-                    "streetwear/02_streetwear_medio/001_mockups_medio",
-                    "streetwear/02_streetwear_medio/001_mockups_medio/001_mockups_medio",
-                    "streetwear/02_streetwear_medio/0001_mockups_medio/0001_mockups_medio",
-                    "streetwear/02_streetwear_medio/0001_mockup_medio",
-                    "streetwear/02_streetwear_medio/001_mockup_medio",
-                    "streetwear/02_streetwear_medio",
-                    "streetwear/02_streetwear_medio/02_streetwear_medio/0001_mockups_medio",
-                    "streetwear/02_streetwear_medio/02_streetwear_medio/001_mockups_medio",
-                    "streetwear/0001_mockups_medio",
-                    "streetwear/0001_mockup_medio",
-                    "streetwear/01_streetwear_simples/0001_mockups_simples",
-                    "streetwear/01_streetwear_simples/001_mockups_simples"
-                ];
-            }
-
+            if (tipo === 'surf-complexo') return [
+                "surfwear/0003_mockups_complexo",
+                "surfwear/0002_mockups_medio/0003_mockups_complexo"
+            ];
+            if (tipo === 'street-medio') return [
+                "streetwear/02_streetwear_medio/0001_mockups_medio",
+                "streetwear/02_streetwear_medio/001_mockups_medio",
+                "streetwear/02_streetwear_medio/0001_mockups_medio/0001_mockups_medio",
+                "streetwear/02_streetwear_medio/0001_mockups_medio/001_mockups_medio",
+                "streetwear/02_streetwear_medio/0001_mockup_medio",
+                "streetwear/02_streetwear_medio",
+                "streetwear/0001_mockups_medio"
+            ];
             if (tipo === 'loc-simples') return [
                 "localizados/01_localizado_simples/" + num + "_mockups_simples",
-                "localizados/01_localizado_simples/00" + num.slice(-1) + "_mockups_simples",
                 "localizado/01_localizado_simples/" + num + "_mockups_simples"
             ];
             if (tipo === 'loc-medio') return [
                 "localizados/02_localizado_medio/" + num + "_mockups_medio",
-                "localizados/02_localizado_medio/00" + num.slice(-1) + "_mockups_medio",
                 "localizado/02_localizado_medio/" + num + "_mockups_medio"
             ];
             if (tipo === 'loc-complexo') return [
                 "localizados/03_localizado_complexo/" + num + "_mockups_complexo",
-                "localizados/03_localizado_complexo/00" + num.slice(-1) + "_mockups_complexo",
                 "localizado/03_localizado_complexo/" + num + "_mockups_complexo"
             ];
-
             return [];
+        }
+
+        function montarPaths(tipo, num, arquivo) {
+            return getPastasCategoria(tipo, num).map(function(base) { return base + "/" + arquivo; });
         }
 
         /* CONTROLE DE ZOOM DO MANUAL */
@@ -696,37 +498,202 @@
         function aplicarZoomManual() {
             var info = document.getElementById('zoomInfo');
             var imgs = document.querySelectorAll('.img-manual');
-
             imgs.forEach(function(img) {
                 if (zoomManualNivel === 0) {
-                    img.style.width = "";
-                    img.style.maxWidth = "100%";
-                    img.classList.remove('zoom-ampliado');
+                    img.style.width = ""; img.style.maxWidth = "100%"; img.classList.remove('zoom-ampliado');
                 } else if (zoomManualNivel === -1) {
-                    img.style.width = "auto";
-                    img.style.maxWidth = "none";
-                    img.classList.add('zoom-ampliado');
+                    img.style.width = "auto"; img.style.maxWidth = "none"; img.classList.add('zoom-ampliado');
                 } else {
-                    img.style.width = zoomManualNivel + "%";
-                    img.style.maxWidth = "none";
-                    img.classList.add('zoom-ampliado');
+                    img.style.width = zoomManualNivel + "%"; img.style.maxWidth = "none"; img.classList.add('zoom-ampliado');
                 }
             });
-
-            if (zoomManualNivel === 0) {
-                info.innerText = "Ajustar";
-            } else if (zoomManualNivel === -1) {
-                info.innerText = "100% Real";
-            } else {
-                info.innerText = zoomManualNivel + "%";
-            }
+            if (zoomManualNivel === 0) info.innerText = "Ajustar";
+            else if (zoomManualNivel === -1) info.innerText = "100% Real";
+            else info.innerText = zoomManualNivel + "%";
         }
 
         function aumentarZoomManual() {
-            if (zoomManualNivel === 0) {
-                zoomManualNivel = 175;
-            } else if (zoomManualNivel === -1) {
-                zoomManualNivel = 125;
-            } else {
+            if (zoomManualNivel === 0) zoomManualNivel = 175;
+            else if (zoomManualNivel === -1) zoomManualNivel = 125;
+            else {
                 var proximo = zoomManualPassos.find(function(p) { return p > zoomManualNivel; });
-                zoomManualNivel = proximo ? proximo
+                zoomManualNivel = proximo ? proximo : zoomManualPassos[zoomManualPassos.length - 1];
+            }
+            aplicarZoomManual();
+        }
+
+        function diminuirZoomManual() {
+            if (zoomManualNivel === 0 || zoomManualNivel === -1) zoomManualNivel = 0;
+            else {
+                var anterior = null;
+                for (var i = zoomManualPassos.length - 1; i >= 0; i--) {
+                    if (zoomManualPassos[i] < zoomManualNivel) { anterior = zoomManualPassos[i]; break; }
+                }
+                zoomManualNivel = anterior ? anterior : 0;
+            }
+            aplicarZoomManual();
+        }
+
+        function resetarZoomManual() { zoomManualNivel = 0; aplicarZoomManual(); }
+        function zoomRealManual() { zoomManualNivel = -1; aplicarZoomManual(); }
+        function toggleZoomImagem(img) { zoomManualNivel = (zoomManualNivel === 0) ? 175 : 0; aplicarZoomManual(); }
+
+        function irParaHome() {
+            document.body.classList.add('modo-home');
+            document.querySelectorAll('.categoria-bloco').forEach(b => b.classList.remove('ativa'));
+            var home = document.getElementById('cat-home');
+            if (home) home.classList.add('ativa');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function abrirManual() {
+            document.getElementById('modalManual').classList.add('open');
+            abrirAbaManual(1, document.querySelector('.manual-tabs .tab-btn'));
+        }
+
+        function fecharManual(event) {
+            if (!event || event.target.id === 'modalManual') {
+                document.getElementById('modalManual').classList.remove('open');
+                resetarZoomManual();
+            }
+        }
+
+        function abrirAbaManual(numero, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            var aba = document.getElementById('manualAba' + numero);
+            if (aba) aba.classList.add('active');
+            var imgAtiva = aba ? aba.querySelector('img') : null;
+            var linkNovaAba = document.getElementById('linkAbrirManualImg');
+            if (imgAtiva && linkNovaAba) linkNovaAba.href = imgAtiva.getAttribute('src');
+            resetarZoomManual();
+            var body = document.getElementById('manualModalBody');
+            if (body) { body.scrollTop = 0; body.scrollLeft = 0; }
+        }
+
+        function abrirModalImagem(src) {
+            document.getElementById('imgModalHome').src = src;
+            document.getElementById('modalImagem').classList.add('open');
+        }
+
+        function fecharModalImagem(event) {
+            if (!event || event.target.id === 'modalImagem') {
+                document.getElementById('modalImagem').classList.remove('open');
+            }
+        }
+
+        function mostrarCategoria(categoria) {
+            document.body.classList.remove('modo-home');
+            document.querySelectorAll('.categoria-bloco').forEach(bloco => bloco.classList.remove('ativa'));
+            var el = document.getElementById('cat-' + categoria);
+            if (el) el.classList.add('ativa');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function trocarProduto(el, numero) {
+            document.querySelectorAll('.product-card').forEach(card => card.classList.remove('selected'));
+            if (el) el.classList.add('selected');
+            produtoAtual = numero;
+
+            var produtos = {
+                1:  { tipo: "loc-simples", num: "0001", titulo: "Localizado 0001", preco: "R$ 35,00", dim: "23 cm larg. x 20,63 cm alt." },
+                2:  { tipo: "loc-simples", num: "0002", titulo: "Localizado 0002", preco: "R$ 35,00", dim: "23 cm larg. x 27,19 cm alt." },
+                3:  { tipo: "loc-simples", num: "0003", titulo: "Localizado 0003", preco: "R$ 35,00", dim: "23 cm larg. x 17,73 cm alt." },
+                4:  { tipo: "loc-medio", num: "0001", titulo: "Localizado Médio 0001", preco: "R$ 70,00", dim: "25 cm larg. x 23,19 cm alt." },
+                5:  { tipo: "loc-medio", num: "0002", titulo: "Localizado Médio 0002", preco: "R$ 70,00", dim: "23,5 cm larg. x 23,22 cm alt." },
+                6:  { tipo: "loc-medio", num: "0003", titulo: "Localizado Médio 0003", preco: "R$ 70,00", dim: "25 cm larg. x 25 cm alt." },
+                7:  { tipo: "loc-medio", num: "0004", titulo: "Localizado Médio 0004", preco: "R$ 70,00", dim: "19,30 cm larg. x 28 cm alt." },
+                8:  { tipo: "loc-complexo", num: "0001", titulo: "Localizado Complexo 0001", preco: "R$ 90,00", dim: "23,33 cm larg. x 34,76 cm alt." },
+                9:  { tipo: "loc-complexo", num: "0002", titulo: "Localizado Complexo 0002", preco: "R$ 90,00", dim: "23 cm larg. x 29,77 cm alt." },
+                10: { tipo: "loc-complexo", num: "0003", titulo: "Localizado Complexo 0003", preco: "R$ 90,00", dim: "25 cm larg. x 22,14 cm alt." },
+                11: { tipo: "loc-complexo", num: "0004", titulo: "Localizado Complexo 0004", preco: "R$ 90,00", dim: "23 cm larg. x 24,88 cm alt." },
+                12: { tipo: "surf-simples", num: "0001", titulo: "Surfwear Simples 0001", preco: "R$ 35,00", dim: "25 cm larg. x 13,17 cm alt." },
+                13: { tipo: "surf-medio", num: "0002", titulo: "Surfwear Médio 0002", preco: "R$ 70,00", dim: "25 cm larg. x 27,06 cm alt." },
+                14: { tipo: "surf-complexo", num: "0003", titulo: "Surfwear Complexo 0003", preco: "R$ 90,00", dim: "25 cm larg. x 29,28 cm alt." },
+                15: { tipo: "street-medio", num: "0001", titulo: "Streetwear Médio 0001", preco: "R$ 70,00", dim: "23 cm larg. x 23,73 cm alt." },
+                16: { tipo: "loc-medio", num: "0005", titulo: "Localizado Médio 0005", preco: "R$ 70,00", dim: "22 cm larg. x 28,88 cm alt." },
+                17: { tipo: "loc-medio", num: "0006", titulo: "Localizado Médio 0006", preco: "R$ 70,00", dim: "23 cm larg. x 29,77 cm alt." },
+                18: { tipo: "loc-simples", num: "0004", titulo: "Localizado 0004", preco: "R$ 35,00", dim: "23 cm larg. x 21,25 cm alt." },
+                19: { tipo: "loc-simples", num: "0005", titulo: "Localizado 0005", preco: "R$ 35,00", dim: "23 cm larg. x 14,27 cm alt." },
+                20: { tipo: "loc-simples", num: "0006", titulo: "Localizado 0006", preco: "R$ 35,00", dim: "23 cm larg. x 20,63 cm alt." },
+                21: { tipo: "surf-medio", num: "0003", titulo: "Surfwear Médio 0003", preco: "R$ 70,00", dim: "23 cm larg. x 20,38 cm alt." },
+                22: { tipo: "surf-simples", num: "0002", titulo: "Surfwear Simples 0002", preco: "R$ 35,00", dim: "25 cm larg. x 27,06 cm alt." },
+                23: { tipo: "surf-simples", num: "0003", titulo: "Surfwear Simples 0003", preco: "R$ 35,00", dim: "25 cm larg. x 20,00 cm alt." }
+            };
+
+            var p = produtos[numero];
+            if (!p) return;
+
+            var pathsM1 = montarPaths(p.tipo, p.num, "mockup_1.png");
+            var pathsM2 = montarPaths(p.tipo, p.num, "mockup_2.png");
+            var pathsM3 = montarPaths(p.tipo, p.num, "mockup_3.png");
+            var pathsE1 = montarPaths(p.tipo, p.num, "estampa_1.png");
+            var pathsE2 = montarPaths(p.tipo, p.num, "estampa_2.png");
+            var pathsE3 = montarPaths(p.tipo, p.num, "estampa_3.png");
+
+            document.querySelectorAll('.mockup-box').forEach(box => box.classList.remove('active'));
+            document.querySelectorAll('.art-item').forEach(item => item.classList.remove('active'));
+            document.getElementById('mockup1').classList.add('active');
+
+            aplicarCaminhoComFallback(document.getElementById('img01'), pathsM1);
+            aplicarCaminhoComFallback(document.getElementById('imgM1'), pathsM1);
+            aplicarCaminhoComFallback(document.getElementById('imgM2'), pathsM2);
+            aplicarCaminhoComFallback(document.getElementById('imgM3'), pathsM3);
+
+            aplicarCaminhoComFallback(document.getElementById('imgE1'), pathsE1);
+            aplicarCaminhoComFallback(document.getElementById('imgE2'), pathsE2);
+            aplicarCaminhoComFallback(document.getElementById('imgE3'), pathsE3);
+
+            document.getElementById('tituloProduto').innerText = p.titulo;
+            document.getElementById('precoProduto').innerText = p.preco;
+            document.getElementById('dimensoes').innerText = p.dim;
+
+            document.getElementById('nomeEstampa1').innerText = p.titulo + " - A";
+            document.getElementById('nomeEstampa2').innerText = p.titulo + " - B";
+            document.getElementById('nomeEstampa3').innerText = p.titulo + " - C";
+            document.getElementById('precoEstampa1').innerText = p.preco;
+            document.getElementById('precoEstampa2').innerText = p.preco;
+            document.getElementById('precoEstampa3').innerText = p.preco;
+
+            document.getElementById('linkCompra').href = (linksHotmart[numero] && linksHotmart[numero].A !== "#") ? linksHotmart[numero].A : "#";
+            document.getElementById('linkCombo').href = (linksHotmart[numero] && linksHotmart[numero].combo && linksHotmart[numero].combo !== "#") ? linksHotmart[numero].combo : "#";
+        }
+
+        function trocarMockup(el, cor) {
+            document.querySelectorAll('.mockup-box').forEach(box => box.classList.remove('active'));
+            document.querySelectorAll('.art-item').forEach(item => item.classList.remove('active'));
+            el.parentElement.classList.add('active');
+            document.getElementById('img01').src = el.src;
+            if (linksHotmart[produtoAtual] && linksHotmart[produtoAtual][cor] && linksHotmart[produtoAtual][cor] !== "#") {
+                document.getElementById('linkCompra').href = linksHotmart[produtoAtual][cor];
+            } else {
+                document.getElementById('linkCompra').href = "#";
+            }
+        }
+
+        function trocarEstampa(el, cor) {
+            document.querySelectorAll('.mockup-box').forEach(box => box.classList.remove('active'));
+            document.querySelectorAll('.art-item').forEach(item => item.classList.remove('active'));
+            el.parentElement.classList.add('active');
+            document.getElementById('img01').src = el.src;
+            if (linksHotmart[produtoAtual] && linksHotmart[produtoAtual][cor] && linksHotmart[produtoAtual][cor] !== "#") {
+                document.getElementById('linkCompra').href = linksHotmart[produtoAtual][cor];
+            } else {
+                document.getElementById('linkCompra').href = "#";
+            }
+        }
+
+        /* CORRIGE TODAS AS MINIATURAS DA VITRINE AO CARREGAR */
+        window.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.product-card img[data-v]').forEach(function(img) {
+                var tipo = img.getAttribute('data-v');
+                var num = img.getAttribute('data-num');
+                var paths = montarPaths(tipo, num, "mockup_1.png");
+                aplicarCaminhoComFallback(img, paths);
+            });
+        });
+    </script>
+
+</body>
+</html>
