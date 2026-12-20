@@ -26,7 +26,7 @@
         .home-banner { max-width: 1200px; margin: 15px auto 25px auto; padding: 0 15px; box-sizing: border-box; text-align: center; }
         .home-banner img { width: 100%; max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: block; margin: 0 auto; cursor: pointer; }
 
-        /* REGRA PRINCIPAL DA HOME: ESCONDE DESTAQUES E VITRINE */
+        /* REGRA PRINCIPAL DA HOME */
         body.modo-home #destaquesWrapper,
         body.modo-home #conteudoProdutos,
         body.modo-home #termoWrapper,
@@ -335,9 +335,9 @@
             </div>
             <div class="col-arts">
                 <div class="estampa-title">ESTAMPAS</div>
-                <div class="art-item" id="estampa1"><img src="localizados/01_localizado_simples/0001_mockups_simples/estampa_1.png" onclick="trocarEstampa(this, 'A')"><div class="art-name">Localizado 0001</div><div class="art-price">R$ 35,00</div></div>
-                <div class="art-item" id="estampa2"><img src="localizados/01_localizado_simples/0001_mockups_simples/estampa_2.png" onclick="trocarEstampa(this, 'B')"><div class="art-name">Localizado 0002</div><div class="art-price">R$ 35,00</div></div>
-                <div class="art-item" id="estampa3"><img src="localizados/01_localizado_simples/0001_mockups_simples/estampa_3.png" onclick="trocarEstampa(this, 'C')"><div class="art-name">Localizado 0003</div><div class="art-price">R$ 35,00</div></div>
+                <div class="art-item" id="estampa1"><img src="localizados/01_localizado_simples/0001_mockups_simples/estampa_1.png" onclick="trocarEstampa(this, 'A')"><div class="art-name" id="nomeEstampa1">Localizado 0001 - A</div><div class="art-price" id="precoEstampa1">R$ 35,00</div></div>
+                <div class="art-item" id="estampa2"><img src="localizados/01_localizado_simples/0001_mockups_simples/estampa_2.png" onclick="trocarEstampa(this, 'B')"><div class="art-name" id="nomeEstampa2">Localizado 0001 - B</div><div class="art-price" id="precoEstampa2">R$ 35,00</div></div>
+                <div class="art-item" id="estampa3"><img src="localizados/01_localizado_simples/0001_mockups_simples/estampa_3.png" onclick="trocarEstampa(this, 'C')"><div class="art-name" id="nomeEstampa3">Localizado 0001 - C</div><div class="art-price" id="precoEstampa3">R$ 35,00</div></div>
                 <div class="warning-space desktop-only"><img src="x_banner_botoes_videos/atencao.png" alt="Atenção"></div>
                 <div class="contato-desktop">
                     <a href="mailto:atendimento.desenho@proton.me"><img src="x_banner_botoes_videos/contato_suporte.png" class="btn-contato-img" alt="Contato - Suporte"></a>
@@ -413,29 +413,28 @@
             </div>
         </div>
 
-        <!-- SURFWEAR SIMPLES: 0001, 0002 E NOVO 0003 -->
+        <!-- SURFWEAR SIMPLES: CAMINHOS EXATOS DAS SUAS PASTAS (INCLUINDO 0003_mokuups_simples) -->
         <div id="cat-surf-simples" class="categoria-bloco">
             <div class="vitrine-titulo-categoria">SURFWEAR SIMPLES</div>
             <div class="products-grid">
-                <div class="product-card" onclick="trocarProduto(this, 12)"><img src="roupa%20de%20surf/0001_mockups_simples/0001_mockups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0001</div><div class="card-price">R$ 35,00</div></div>
-                <div class="product-card" onclick="trocarProduto(this, 22)"><img src="roupa%20de%20surf/0001_mockups_simples/0002_mockups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0002</div><div class="card-price">R$ 35,00</div></div>
-                <!-- NOVO SURFWEAR SIMPLES 0003 ADICIONADO AQUI -->
-                <div class="product-card" onclick="trocarProduto(this, 23)"><img src="roupa%20de%20surf/0001_mockups_simples/0003_mockups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0003</div><div class="card-price">R$ 35,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 12)"><img src="surfwear/0001_mockups_simples/0001_mockups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0001</div><div class="card-price">R$ 35,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 22)"><img src="surfwear/0001_mockups_simples/0002_mockups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0002</div><div class="card-price">R$ 35,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 23)"><img src="surfwear/0001_mockups_simples/0003_mokuups_simples/mockup_1.png"><div class="card-title">Surfwear Simples 0003</div><div class="card-price">R$ 35,00</div></div>
             </div>
         </div>
 
         <div id="cat-surf-medio" class="categoria-bloco">
             <div class="vitrine-titulo-categoria">SURFWEAR MÉDIO</div>
             <div class="products-grid">
-                <div class="product-card" onclick="trocarProduto(this, 13)"><img src="roupa%20de%20surf/0002_mockups_medio/0002_mockups_medio/mockup_1.png"><div class="card-title">Surfwear Médio 0002</div><div class="card-price">R$ 70,00</div></div>
-                <div class="product-card" onclick="trocarProduto(this, 21)"><img src="roupa%20de%20surf/0002_mockups_medio/0003_mockups_medio/mockup_1.png"><div class="card-title">Surfwear Médio 0003</div><div class="card-price">R$ 70,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 13)"><img src="surfwear/0002_mockups_medio/0002_mockups_medio/mockup_1.png"><div class="card-title">Surfwear Médio 0002</div><div class="card-price">R$ 70,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 21)"><img src="surfwear/0002_mockups_medio/0003_mockups_medio/mockup_1.png"><div class="card-title">Surfwear Médio 0003</div><div class="card-price">R$ 70,00</div></div>
             </div>
         </div>
 
         <div id="cat-surf-complexo" class="categoria-bloco">
             <div class="vitrine-titulo-categoria">SURFWEAR COMPLEXO</div>
             <div class="products-grid">
-                <div class="product-card" onclick="trocarProduto(this, 14)"><img src="roupa%20de%20surf/0003_mockups_complexo/mockup_1.png"><div class="card-title">Surfwear Complexo 0003</div><div class="card-price">R$ 90,00</div></div>
+                <div class="product-card" onclick="trocarProduto(this, 14)"><img src="surfwear/0003_mockups_complexo/mockup_1.png"><div class="card-title">Surfwear Complexo 0003</div><div class="card-price">R$ 90,00</div></div>
             </div>
         </div>
 
@@ -537,7 +536,6 @@
                 C: "https://pay.hotmart.com/G109059171I", 
                 combo: "https://pay.hotmart.com/X109058218B" 
             },
-            /* NOVO SURFWEAR SIMPLES 0003 */
             23: { 
                 A: "https://pay.hotmart.com/J109084100F", 
                 B: "https://pay.hotmart.com/B109084216G", 
@@ -546,20 +544,63 @@
             }
         };
 
-        /* FUNÇÃO PARA TESTAR VÁRIOS CAMINHOS DE PASTA AUTOMATICAMENTE */
+        /* FUNÇÃO ROBUSTA DE FALLBACK DE IMAGEM (EVITA TRAVAR NO PRIMEIRO ERRO) */
         function aplicarCaminhoComFallback(imgEl, listaCaminhos) {
+            if (!imgEl || !listaCaminhos || listaCaminhos.length === 0) return;
+            var caminhos = [];
+            listaCaminhos.forEach(function(c) {
+                if (c && caminhos.indexOf(c) === -1) caminhos.push(c);
+            });
+
             var idx = 0;
+            var srcAtual = imgEl.getAttribute('src');
+
+            if (srcAtual === caminhos[0] && imgEl.complete && imgEl.naturalWidth === 0) {
+                idx = 1;
+                if (idx >= caminhos.length) return;
+            }
+
             imgEl.onerror = function() {
                 idx++;
-                if (idx < listaCaminhos.length) {
-                    imgEl.src = listaCaminhos[idx];
+                if (idx < caminhos.length) {
+                    imgEl.src = caminhos[idx];
                 } else {
                     imgEl.onerror = null;
                 }
             };
-            if (listaCaminhos.length > 0) {
-                imgEl.src = listaCaminhos[0];
+            imgEl.src = caminhos[idx];
+        }
+
+        /* LISTA COMPLETA DE PASTAS POSSÍVEIS PARA SURFWEAR (INCLUI 0003_mokuups_simples COM DOIS U'S) */
+        function pastasSurfSimples(num) {
+            if (num === "0001") {
+                return [
+                    "surfwear/0001_mockups_simples/0001_mockups_simples",
+                    "surfwear/0001_mockups_simples/001_mockups_simples",
+                    "surfwear/0001_mockups_simples",
+                    "surfwear/0001_mockups_simples/001_mockups_simples/0001_mockups_simples"
+                ];
             }
+            if (num === "0002") {
+                return [
+                    "surfwear/0001_mockups_simples/0002_mockups_simples",
+                    "surfwear/0002_mockups_simples",
+                    "surfwear/0001_mockups_simples/002_mockups_simples"
+                ];
+            }
+            if (num === "0003") {
+                return [
+                    "surfwear/0001_mockups_simples/0003_mokuups_simples",
+                    "surfwear/0001_mockups_simples/0003_mokups_simples",
+                    "surfwear/0001_mockups_simples/0003_mockups_simples",
+                    "surfwear/0001_mockups_simples/0003_mocups_simples",
+                    "surfwear/0003_mokuups_simples",
+                    "surfwear/0003_mokups_simples",
+                    "surfwear/0003_mockups_simples",
+                    "surfwear/0001_mockups_simples/003_mockups_simples"
+                ];
+            }
+            return [];
         }
 
         /* CONTROLE DE ZOOM DO MANUAL */
@@ -721,47 +762,26 @@
                 10: { pastas: ["localizados/03_localizado_complexo/0003_mockups_complexo", "localizado/03_localizado_complexo/0003_mockups_complexo"], titulo: "Localizado Complexo 0003", preco: "R$ 90,00", dim: "25 cm larg. x 22,14 cm alt." },
                 11: { pastas: ["localizados/03_localizado_complexo/0004_mockups_complexo", "localizado/03_localizado_complexo/0004_mockups_complexo"], titulo: "Localizado Complexo 0004", preco: "R$ 90,00", dim: "23 cm larg. x 24,88 cm alt." },
 
-                /* SURFWEAR SIMPLES 0001, 0002 E 0003 COM CAMINHOS CORRIGIDOS */
-                12: { pastas: [
-                    "roupa%20de%20surf/0001_mockups_simples/0001_mockups_simples",
-                    "roupa de surf/0001_mockups_simples/0001_mockups_simples",
-                    "roupa%20de%20surf/0001_mockups_simples",
-                    "surfwear/0001_mockups_simples/001_mockups_simples",
-                    "surfwear/0001_mockups_simples"
-                ], titulo: "Surfwear Simples 0001", preco: "R$ 35,00", dim: "25 cm larg. x 13,17 cm alt." },
-
-                22: { pastas: [
-                    "roupa%20de%20surf/0001_mockups_simples/0002_mockups_simples",
-                    "roupa de surf/0001_mockups_simples/0002_mockups_simples",
-                    "roupa%20de%20surf/0002_mockups_simples",
-                    "surfwear/0001_mockups_simples/0002_mockups_simples",
-                    "surfwear/0002_mockups_simples"
-                ], titulo: "Surfwear Simples 0002", preco: "R$ 35,00", dim: "25 cm larg. x 27,06 cm alt." },
-
-                /* NOVO SURFWEAR SIMPLES 0003 (ID 23) */
-                23: { pastas: [
-                    "roupa%20de%20surf/0001_mockups_simples/0003_mockups_simples",
-                    "roupa de surf/0001_mockups_simples/0003_mockups_simples",
-                    "roupa%20de%20surf/0003_mockups_simples",
-                    "surfwear/0001_mockups_simples/0003_mockups_simples",
-                    "surfwear/0003_mockups_simples"
-                ], titulo: "Surfwear Simples 0003", preco: "R$ 35,00", dim: "25 cm larg. x 20,00 cm alt." },
+                /* SURFWEAR SIMPLES 0001, 0002, 0003 */
+                12: { pastas: pastasSurfSimples("0001"), titulo: "Surfwear Simples 0001", preco: "R$ 35,00", dim: "25 cm larg. x 13,17 cm alt." },
+                22: { pastas: pastasSurfSimples("0002"), titulo: "Surfwear Simples 0002", preco: "R$ 35,00", dim: "25 cm larg. x 27,06 cm alt." },
+                23: { pastas: pastasSurfSimples("0003"), titulo: "Surfwear Simples 0003", preco: "R$ 35,00", dim: "25 cm larg. x 20,00 cm alt." },
 
                 13: { pastas: [
-                    "roupa%20de%20surf/0002_mockups_medio/0002_mockups_medio",
-                    "roupa de surf/0002_mockups_medio/0002_mockups_medio",
-                    "roupa%20de%20surf/0002_mockups_medio",
                     "surfwear/0002_mockups_medio/0002_mockups_medio",
+                    "surfwear/0002_mockups_medio/0001_mockups_medio",
                     "surfwear/0002_mockups_medio"
                 ], titulo: "Surfwear Médio 0002", preco: "R$ 70,00", dim: "25 cm larg. x 27,06 cm alt." },
 
                 14: { pastas: [
-                    "roupa%20de%20surf/0003_mockups_complexo",
-                    "roupa de surf/0003_mockups_complexo",
-                    "surfwear/0003_mockups_complexo"
+                    "surfwear/0003_mockups_complexo",
+                    "surfwear/0002_mockups_medio/0003_mockups_complexo"
                 ], titulo: "Surfwear Complexo 0003", preco: "R$ 90,00", dim: "25 cm larg. x 29,28 cm alt." },
 
-                15: { pastas: ["streetwear/02_streetwear_medio/0001_mockups_medio"], titulo: "Streetwear Médio 0001", preco: "R$ 70,00", dim: "23 cm larg. x 23,73 cm alt." },
+                15: { pastas: [
+                    "streetwear/02_streetwear_medio/0001_mockups_medio",
+                    "streetwear/02_streetwear_medio/0001_mockups_medio/0001_mockups_medio"
+                ], titulo: "Streetwear Médio 0001", preco: "R$ 70,00", dim: "23 cm larg. x 23,73 cm alt." },
 
                 16: { pastas: ["localizados/02_localizado_medio/0005_mockups_medio", "localizado/02_localizado_medio/0005_mockups_medio"], titulo: "Localizado Médio 0005", preco: "R$ 70,00", dim: "22 cm larg. x 28,88 cm alt." },
                 17: { pastas: ["localizados/02_localizado_medio/0006_mockups_medio", "localizado/02_localizado_medio/0006_mockups_medio"], titulo: "Localizado Médio 0006", preco: "R$ 70,00", dim: "23 cm larg. x 29,77 cm alt." },
@@ -770,23 +790,29 @@
                 20: { pastas: ["localizados/01_localizado_simples/0006_mockups_simples", "localizado/01_localizado_simples/0006_mockups_simples"], titulo: "Localizado 0006", preco: "R$ 35,00", dim: "23 cm larg. x 20,63 cm alt." },
 
                 21: { pastas: [
-                    "roupa%20de%20surf/0002_mockups_medio/0003_mockups_medio",
-                    "roupa de surf/0002_mockups_medio/0003_mockups_medio",
-                    "roupa%20de%20surf/0003_mockups_medio",
                     "surfwear/0002_mockups_medio/0003_mockups_medio",
-                    "surfwear/0003_mockups_medio"
+                    "surfwear/0003_mockups_medio",
+                    "surfwear/0002_mockups_medio/0002_mockups_medio/0003_mockups_medio"
                 ], titulo: "Surfwear Médio 0003", preco: "R$ 70,00", dim: "23 cm larg. x 20,38 cm alt." }
             };
 
             var p = produtos[numero];
             if (!p) return;
 
-            var pathsMockup1 = p.pastas.map(function(base) { return base + "/mockup_1.png"; });
-            var pathsMockup2 = p.pastas.map(function(base) { return base + "/mockup_2.png"; });
-            var pathsMockup3 = p.pastas.map(function(base) { return base + "/mockup_3.png"; });
-            var pathsEstampa1 = p.pastas.map(function(base) { return base + "/estampa_1.png"; });
-            var pathsEstampa2 = p.pastas.map(function(base) { return base + "/estampa_2.png"; });
-            var pathsEstampa3 = p.pastas.map(function(base) { return base + "/estampa_3.png"; });
+            function montarLista(pastasBase, arquivo) {
+                var lista = [];
+                pastasBase.forEach(function(base) {
+                    lista.push(base + "/" + arquivo);
+                });
+                return lista;
+            }
+
+            var pathsMockup1 = montarLista(p.pastas, "mockup_1.png");
+            var pathsMockup2 = montarLista(p.pastas, "mockup_2.png");
+            var pathsMockup3 = montarLista(p.pastas, "mockup_3.png");
+            var pathsEstampa1 = montarLista(p.pastas, "estampa_1.png");
+            var pathsEstampa2 = montarLista(p.pastas, "estampa_2.png");
+            var pathsEstampa3 = montarLista(p.pastas, "estampa_3.png");
 
             document.querySelectorAll('.mockup-box').forEach(box => box.classList.remove('active'));
             document.querySelectorAll('.art-item').forEach(item => item.classList.remove('active'));
@@ -796,6 +822,11 @@
             document.getElementById('tituloProduto').innerText = p.titulo;
             document.getElementById('precoProduto').innerText = p.preco;
             document.getElementById('dimensoes').innerText = p.dim;
+
+            /* ATUALIZA OS NOMES DAS 3 ESTAMPAS DINAMICAMENTE CONFORME A CATEGORIA/PRODUTO */
+            document.getElementById('nomeEstampa1').innerText = p.titulo + " - A";
+            document.getElementById('nomeEstampa2').innerText = p.titulo + " - B";
+            document.getElementById('nomeEstampa3').innerText = p.titulo + " - C";
 
             if(linksHotmart[numero].A !== "#") {
                 document.getElementById('linkCompra').href = linksHotmart[numero].A;
@@ -850,27 +881,6 @@
                 document.getElementById('linkCompra').href = "#";
             }
         }
-
-        /* GARANTE QUE AS IMAGENS INICIAIS DA VITRINE TAMBÉM USEM FALLBACK AO CARREGAR */
-        window.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('.product-card img').forEach(function(img) {
-                var srcOriginal = img.getAttribute('src');
-                if (srcOriginal && srcOriginal.indexOf('roupa%20de%20surf') === 0) {
-                    var restante = srcOriginal.replace('roupa%20de%20surf/', '');
-                    var partes = restante.split('/');
-                    var arquivo = partes.pop();
-                    var pastaRelativa = partes.join('/');
-                    var candidatos = [
-                        'roupa%20de%20surf/' + pastaRelativa + '/' + arquivo,
-                        'roupa de surf/' + pastaRelativa + '/' + arquivo,
-                        'surfwear/' + pastaRelativa + '/' + arquivo,
-                        'surfwear/' + pastaRelativa + '/001_mockups_simples/' + arquivo,
-                        'surfwear/' + pastaRelativa + '/0002_mockups_medio/' + arquivo
-                    ];
-                    aplicarCaminhoComFallback(img, candidatos);
-                }
-            });
-        });
     </script>
 
 </body>
